@@ -51,6 +51,7 @@ h1 span{display:block;color:var(--acc-t);white-space:nowrap}
 @media (max-width:389px){:root{--h1:39px}}
 /* הבמה: אסף במרכז, ו-6 הסרטונים מקיפים אותו, עוברים מאחוריו ולפניו. כל המידות יחסיות ל---d, הרוחב של אסף */
 .media{position:relative;isolation:isolate;flex:1 1 0;min-height:300px;margin-top:60px}
+#lines{position:absolute;left:0;top:-60px;width:100%;height:calc(100% + 100px);pointer-events:none;-webkit-mask:linear-gradient(#000 80%,#0000);mask:linear-gradient(#000 80%,#0000)}
 .st{position:absolute;inset:0;container-type:size;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .w{position:absolute;left:50%;top:0;width:calc(var(--d)*.4);aspect-ratio:9/16;translate:-50% -50%;border-radius:calc(var(--d)*.05);overflow:hidden;background:#2a2735;box-shadow:0 14px 34px #000a;will-change:transform;container-type:inline-size}
 .w video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
@@ -69,6 +70,7 @@ h1 span{display:block;color:var(--acc-t);white-space:nowrap}
 .pause{z-index:120;top:-54px;left:12px}.txt{margin-top:var(--s2)}
 @media (min-width:900px){
 .st>*{--d:min(58cqw,61cqh)!important}
+#lines{left:-14%;top:-8%;width:122%;height:116%;-webkit-mask:linear-gradient(90deg,#000 80%,#0000);mask:linear-gradient(90deg,#000 80%,#0000)}
 :root{--h1:clamp(46px,4.7vw,72px)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s3);padding:0 max(var(--s4),calc((100vw - 1280px)/2))}
 .media{order:2;margin:0;height:min(90vh,780px,60vw);width:min(54vw,740px)}
@@ -171,64 +173,60 @@ h1 span{display:block;color:var(--acc-t);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 h2{font-size:clamp(36px,10.2vw,68px);font-weight:900;line-height:1.04;letter-spacing:-.015em}
 h2 span{display:block;color:var(--acc-t)}
-/* התהליך: חוט אחד, מצומת סבוך ועד הסרטון המוכן. החוט מוחק כל בעיה ועובר לשלב שפותר אותה */
-.flow{position:relative;background:var(--bg);padding:var(--s6) var(--s3);overflow:hidden;overflow:clip;isolation:isolate}
-.flow h2{font-size:clamp(32px,9.4vw,64px);text-align:center}
-.flow h2 small{display:block;font-size:max(20px,.5em);font-weight:700;line-height:1.3;letter-spacing:0;margin-top:var(--s2);text-wrap:balance}
-.flow .knot{height:150px}
-.flow svg.th{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;overflow:visible}
-.th path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.th .b{stroke:#4a4458;stroke-width:2;stroke-dasharray:2 9}
-.th .g{stroke:#4c1e4c;stroke-width:12}
-.th .l{stroke:url(#thg);stroke-width:4}
-.flow .bug{position:absolute;left:0;top:0;z-index:-1;width:38px;height:48px;margin:-24px 0 0 -19px;pointer-events:none;filter:brightness(1.35);will-change:transform}
-.flow .s{margin-bottom:var(--s5)}
-.pb h3{font-size:clamp(29px,8.7vw,48px);font-weight:900;line-height:1.1;letter-spacing:-.015em;white-space:nowrap}
-.pb h3 span{position:relative;transition:color .5s}
-.pb p{color:var(--mut);margin-top:var(--s1);max-width:22em;text-wrap:pretty;text-wrap:balance}
-.pb.done h3 span{color:#a49eb4}
-.nd{display:inline-grid;place-items:center;height:52px;padding:0 22px;border-radius:26px;background:var(--bg);box-shadow:inset 0 0 0 2px #5b5470;font-size:21px;font-weight:900;white-space:nowrap;transition:background .35s,box-shadow .35s}
-.nd.lit{background:var(--acc);box-shadow:0 0 0 6px #a8329a40}
-.s .in{display:grid;grid-template-columns:minmax(0,1fr) min(38vw,190px);gap:var(--s3) 12px;margin-top:var(--s3)}
-.s .nd{grid-column:1/-1;justify-self:start}
-.s ol{list-style:none;padding:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:var(--s2)}
-.s li{position:relative;padding-right:36px;font-weight:700;font-size:18px;line-height:1.3;text-wrap:balance}
-.s li::before{content:"";position:absolute;right:15px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px #5b5470;transition:background .3s,box-shadow .3s}
-.s li.lit::before{background:#ffd9f6;box-shadow:0 0 0 5px #a8329a80}
-.flow .v{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#2a2735}
-.flow .v video{width:100%;height:100%;object-fit:cover;display:block}
-.flow.on .v video{filter:grayscale(1) brightness(.6);transition:filter .7s}
-.flow.on .v.lit video{filter:none}
-/* הצילום: החוט מתפצל לשתי דרכים, ומתחבר בחזרה */
-.fork .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) 12px}
-.fork .nd{justify-self:center}
-.op{border-radius:18px;padding:var(--s2);background:#1f1c2b;box-shadow:inset 0 0 0 2px #4a4458;font-weight:700;font-size:19px;line-height:1.3;text-align:center;display:grid;place-items:center;min-height:92px;transition:box-shadow .35s}
-.op.lit{box-shadow:inset 0 0 0 2px var(--acc-t)}
-.fork .v{grid-column:1/-1;aspect-ratio:3/2}
-.end{display:grid;justify-items:center;text-align:center}
-.end .fr{position:relative;aspect-ratio:9/16;width:min(62vw,290px,34vh);min-width:200px;margin:var(--s4) 0;border-radius:22px}
-.end .v{color:#fff;text-decoration:none;position:absolute;inset:7px;aspect-ratio:auto;border-radius:16px}
-.end .v p{position:absolute;inset:auto 0 0;padding:70px var(--s2) var(--s2);text-align:right;background:linear-gradient(#0b0a1000,#0b0a10e6 60%);font-weight:700;font-size:18px;line-height:1.3}
-.end .v b{display:block;font-size:52px;font-weight:900;line-height:1;letter-spacing:-.03em}
-.end h3{font-size:clamp(34px,10vw,60px);font-weight:900;line-height:1.04;letter-spacing:-.015em}
-.end h3 span{display:block;color:var(--acc-t)}
-.end .tx p{color:var(--mut);margin:var(--s2) auto var(--s3);max-width:22em}
-.end .tx{width:100%}
+/* התהליך: מסך אחד. חוט עם 5 תחנות, הנמלה הולכת עליו, וכל תחנה מראה בעיה שנמחקת ואיך פותרים אותה */
+.flow{background:var(--bg);padding:var(--s5) 0;overflow:hidden;overflow:clip}
+.flow h2{font-size:clamp(32px,9.4vw,60px);text-align:center;padding:0 var(--s3)}
+.flow h2 small{display:block;font-size:max(18px,.42em);font-weight:700;line-height:1.3;letter-spacing:0;margin-top:12px;text-wrap:balance}
+.nav{position:relative;display:grid;grid-template-columns:repeat(5,1fr);max-width:760px;margin:var(--s3) auto;padding:0 var(--s1)}
+.nav button{position:relative;z-index:1;border:0;background:none;color:var(--mut);font:700 16px/1 Heebo,Arial,sans-serif;padding:0 0 6px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .3s}
+.nav button::before{content:"";width:18px;height:18px;margin-top:9px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px #5b5470;transition:background .3s,box-shadow .3s}
+.nav .was::before,.nav .now::before{background:#ffd9f6;box-shadow:0 0 0 5px #a8329a80}
+.nav .now{color:#fff;font-weight:900}
+.line{position:absolute;top:16px;left:calc(8px + (100% - 16px)/10);right:calc(8px + (100% - 16px)/10);height:4px;background:repeating-linear-gradient(90deg,#4a4458 0 2px,#0000 2px 10px)}
+.line i,.line span{position:absolute;inset:0;transition:transform var(--t,.5s) linear}
+.line i{background:linear-gradient(90deg,#f0a04a,#ffd9f6,#e58ad9);border-radius:2px;box-shadow:0 0 0 4px #a8329a55;transform-origin:100% 50%;transform:scaleX(var(--p,0))}
+.line span{z-index:2;transform:translateX(calc(var(--p,0)*-100%))}
+.line img{position:absolute;right:-17px;top:-20px;width:34px;height:43px;transform:rotate(-90deg);filter:brightness(1.35)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;padding:4px var(--s3)}
+.s h3{font-size:clamp(28px,8.4vw,46px);font-weight:900;line-height:1.15;letter-spacing:-.015em;white-space:nowrap}
+.s h3 span{position:relative;transition:color .4s .7s}
+.s h3 span::after{content:"";position:absolute;inset:52% -8px auto;height:4px;border-radius:2px;background:linear-gradient(90deg,#f0a04a,#e58ad9);transform:scaleX(0) rotate(-.6deg);transform-origin:100% 50%;transition:transform .5s .45s cubic-bezier(.6,0,.2,1)}
+.s.on h3 span{color:#a49eb4}.s.on h3 span::after{transform:scaleX(1) rotate(-.6deg)}
+.s .y{color:var(--mut);margin-top:var(--s1);max-width:22em;min-height:3.2em;text-wrap:balance}
+.s .in{display:grid;grid-template-columns:minmax(0,1fr) min(40vw,190px);gap:12px;margin-top:var(--s2)}
+.nd{display:inline-block;padding:9px 18px;border-radius:24px;box-shadow:inset 0 0 0 2px #5b5470;font-size:19px;font-weight:900;line-height:1.3;white-space:nowrap;transition:background .35s .9s,box-shadow .35s .9s}
+.s.on .nd{background:var(--acc);box-shadow:0 0 0 5px #a8329a40}
+.s ol{position:relative;list-style:none;padding:0;margin-top:14px;display:grid;gap:14px}
+.s ol::before,.s li:not(:last-child)::after{content:"";position:absolute;right:21px;top:-14px;height:22px;width:4px;background:linear-gradient(#e58ad9,#ffd9f6);transform:scaleY(0);transform-origin:50% 0;transition:transform .4s 1s linear}
+.s li:not(:last-child)::after{top:14px;height:calc(100% + 6px);transition-delay:calc(1.3s + var(--i)*.4s)}
+.s.on ol::before,.s.on li::after{transform:none!important}
+.s li{position:relative;padding-right:42px;font-weight:700;font-size:18px;line-height:1.3;text-wrap:balance}
+.s li::before{content:"";position:absolute;z-index:1;right:15px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px #5b5470;transition:background .3s,box-shadow .3s;transition-delay:calc(1.2s + var(--i)*.4s)}
+.s li:nth-child(1){--i:0}.s li:nth-child(2){--i:1}.s li:nth-child(3){--i:2}
+.s.on li::before{background:#ffd9f6;box-shadow:0 0 0 5px #a8329a80}
+.flow .v{position:relative;display:block;align-self:start;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#2a2735}
+.flow .v video{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) brightness(.6);transition:filter .6s .9s}
+.flow .on .v video{filter:none}
+.end{display:grid;grid-template-columns:minmax(0,1fr) min(46vw,230px);gap:var(--s2);align-items:center}
+.end h3{font-size:clamp(27px,7.6vw,46px);line-height:1.1;white-space:normal}
+.end h3 em{font-style:normal;display:block;color:var(--acc-t)}
+.end p b{display:block;font-size:clamp(42px,12vw,72px);font-weight:900;line-height:1;letter-spacing:-.03em;margin-top:var(--s2)}
+.end p{font-weight:700;font-size:18px;line-height:1.35}
+.end .v{aspect-ratio:9/16;border-radius:20px;color:#fff;box-shadow:0 0 0 4px #e58ad9,0 0 0 11px #a8329a55;margin:12px}
+.flow .btn{margin:var(--s3) var(--s3) 0}
 @media (min-width:900px){
-.flow{padding:var(--s6) max(var(--s5),calc((100vw - 1120px)/2))}
-.flow .knot{height:190px}
-.flow .bug{width:52px;height:66px;margin:-33px 0 0 -26px}
-.flow .s .in{margin:0}.flow .s{display:grid;grid-template-columns:42% minmax(0,1fr);gap:0 var(--s5);margin-bottom:var(--s6)}
-.pb h3{font-size:clamp(34px,3.75vw,45px);line-height:52px}
-.s .in{margin:0;grid-template-columns:minmax(0,1fr) 250px;grid-template-rows:auto 1fr;gap:var(--s3)}
-.s .nd{grid-column:1}.s .v{grid-area:1/2/3/3}
-.s li,.op{font-size:20px}.pb p{font-size:20px}.op{text-wrap:balance}
-.fork .in{grid-template-columns:1fr 1fr;grid-template-rows:auto}
-.fork .nd{grid-column:1/-1}.fork .v{grid-area:auto/1/auto/-1;aspect-ratio:16/9}
-.end{grid-template-columns:42% minmax(0,1fr);gap:0 var(--s5);text-align:right}
-.end .nd{grid-area:1/2}.end .fr{grid-area:2/2;width:290px;margin:var(--s5) 0 var(--s4)}.end .tx{grid-area:2/1;align-self:center}
-.end .tx p{margin:var(--s3) 0 var(--s4)}
+.flow{padding:var(--s5) 0}.flow h2 span{display:inline}.nav{margin:var(--s4) auto var(--s3)}
+.nav button{font-size:20px;height:68px}.line img{width:42px;height:53px;right:-21px;top:-25px}
+.track{max-width:960px;margin:auto}
+.s{padding:var(--s2) var(--s4);display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:auto auto 1fr;column-gap:var(--s5)}
+.s .in{display:contents}.s h3,.s .y,.s .tx{grid-column:1}.s .v{grid-area:1/2/4/3}
+.s .y{min-height:0;font-size:20px}.s .tx{margin-top:var(--s3)}.s li{font-size:21px}.s li::before{top:6px}
+.end .tx{grid-row:1/4;margin:0}.end .v{width:200px;justify-self:center}.end p{font-size:22px}
+.flow .btn{display:grid;width:max-content;margin:var(--s4) auto 0}
 }
+@media (prefers-reduced-motion:reduce){.flow *,.flow *::before,.flow *::after{transition:none!important}}
 </style>
 </head>
 <body>
@@ -238,6 +236,7 @@ h2 span{display:block;color:var(--acc-t)}
 <section class="hero">
  <div class="logo"><img src="img/ant-run.webp" alt="" width="30" height="36">antmotion</div>
  <div class="media">
+  <canvas id="lines" aria-hidden="true"></canvas>
   <div class="st wait" id="st">
   <div class="w" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/h-box.webp" data-src="v/h-box.mp4"></video><p><b>52,000</b>צפיות<br>ו-3 לקוחות</p><i></i></div>
   <div class="w" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/h-pong.webp" data-src="v/h-pong.mp4"></video><p><b>38,000</b>צפיות בעמוד<br>ו-3 לקוחות</p><i></i></div>
@@ -280,36 +279,25 @@ h2 span{display:block;color:var(--acc-t)}
 </section>
 <section class="flow" id="flow">
  <h2>למה הסרטונים שלכם <span>לא עובדים?</span><small>ואיך אפשר לפתור את זה בעזרת התהליך שלי</small></h2>
- <div class="knot" aria-hidden="true"></div>
- <article class="s">
-  <div class="pb"><h3><span>לא יודעים מה להגיד</span></h3><p>הצופה לא מבין למה לפנות דווקא אליכם, וממשיך הלאה.</p></div>
-  <div class="in"><b class="nd">רעיון ותסריט</b>
-   <ol><li>מדברים על העסק שלכם</li><li>בוחרים רעיון לסרטון</li><li>כותבים תסריט ביחד</li></ol>
-   <div class="v"><video muted loop playsinline preload="none" data-poster="img/f1.webp" src="v/f1.mp4" aria-hidden="true"></video></div></div>
- </article>
- <article class="s">
-  <div class="pb"><h3><span>קופאים מול המצלמה</span></h3><p>הדיבור נשמע מוקרא, והצופה מרגיש את זה מיד.</p></div>
-  <div class="in"><b class="nd">הדרכה</b>
-   <ol><li>איך לעמוד מול המצלמה</li><li>איך לדבר, ובאיזה קצב</li><li>עובדים על זה ביחד, גם אם זו פעם ראשונה</li></ol>
-   <div class="v"><video muted loop playsinline preload="none" data-poster="img/f2.webp" src="v/f2.mp4" aria-hidden="true"></video></div></div>
- </article>
- <article class="s fork">
-  <div class="pb"><h3><span>הצילום נראה חובבני</span></h3><p>העסק שלכם טוב, אבל בסרטון לא רואים את זה.</p></div>
-  <div class="in"><b class="nd">צילום בבימוי מלא</b>
-   <div class="op">אני מגיע ומצלם</div><div class="op">או מדריך אתכם איך לצלם לבד</div>
-   <div class="v"><video muted loop playsinline preload="none" data-poster="img/f3.webp" src="v/f3.mp4" aria-hidden="true"></video></div></div>
- </article>
- <article class="s">
-  <div class="pb"><h3><span>הסרטון נראה כמו כולם</span></h3><p>אף אחד לא עוצר, ואף אחד לא נשאר עד הסוף.</p></div>
-  <div class="in"><b class="nd">עריכה</b>
-   <ol><li>פתיחה שעוצרת את הגלילה</li><li>קצב שמחזיק עד הסוף</li><li>סרטון מוכן להעלאה</li></ol>
-   <div class="v"><video muted loop playsinline preload="none" data-poster="img/f4.webp" src="v/f4.mp4" aria-hidden="true"></video></div></div>
- </article>
- <div class="end"><b class="nd">התוצאה</b>
-  <div class="fr"><a class="v" data-k="box" href="v/w-box.mp4" aria-label="לצפות בסרטון: מאמן אגרוף"><video muted loop playsinline preload="none" data-poster="img/r-box.webp" src="v/r-box.mp4" aria-hidden="true"></video><span class="play">0:45</span><p><b>52,000</b>צפיות, ו-3 לקוחות<br>למאמן אגרוף</p></a></div>
-  <div class="tx"><h3>סרטון שמביא <span>צפיות ולקוחות</span></h3><p>בימוי מלא, מהרעיון ועד הסרטון המוכן.</p>
-  <a class="btn wa" href="https://wa.me/972524713434">שלחו לי הודעה</a></div>
+ <div class="nav" id="nav"><div class="line" aria-hidden="true"><i></i><span><img src="img/ant-run.webp" alt="" loading="lazy" width="34" height="43"></span></div>
+  <button type="button">רעיון</button><button type="button">הדרכה</button><button type="button">צילום</button><button type="button">עריכה</button><button type="button">תוצאה</button></div>
+ <div class="track" id="track">
+  <article class="s"><h3><span>לא יודעים מה להגיד</span></h3><p class="y">הצופה לא מבין למה לפנות דווקא אליכם, וממשיך הלאה.</p>
+   <div class="in"><div class="tx"><b class="nd">רעיון ותסריט</b><ol><li>מדברים על העסק שלכם</li><li>בוחרים רעיון לסרטון</li><li>כותבים תסריט ביחד</li></ol></div>
+   <div class="v"><video muted loop playsinline preload="none" data-poster="img/f1.webp" src="v/f1.mp4" aria-hidden="true"></video></div></div></article>
+  <article class="s"><h3><span>קופאים מול המצלמה</span></h3><p class="y">הדיבור נשמע מוקרא, והצופה מרגיש את זה מיד.</p>
+   <div class="in"><div class="tx"><b class="nd">הדרכה</b><ol><li>איך לעמוד מול המצלמה</li><li>איך לדבר, ובאיזה קצב</li><li>עובדים על זה ביחד, גם אם זו פעם ראשונה</li></ol></div>
+   <div class="v"><video muted loop playsinline preload="none" data-poster="img/f2.webp" src="v/f2.mp4" aria-hidden="true"></video></div></div></article>
+  <article class="s"><h3><span>הצילום נראה חובבני</span></h3><p class="y">העסק שלכם טוב, אבל בסרטון לא רואים את זה.</p>
+   <div class="in"><div class="tx"><b class="nd">בימוי מלא</b><ol><li>אני מגיע ומצלם</li><li>או מדריך אתכם איך לצלם לבד</li></ol></div>
+   <div class="v"><video muted loop playsinline preload="none" data-poster="img/f3.webp" src="v/f3.mp4" aria-hidden="true"></video></div></div></article>
+  <article class="s"><h3><span>הסרטון נראה כמו כולם</span></h3><p class="y">אף אחד לא עוצר, ואף אחד לא נשאר עד הסוף.</p>
+   <div class="in"><div class="tx"><b class="nd">עריכה</b><ol><li>פתיחה שעוצרת את הגלילה</li><li>קצב שמחזיק עד הסוף</li><li>סרטון מוכן להעלאה</li></ol></div>
+   <div class="v"><video muted loop playsinline preload="none" data-poster="img/f4.webp" src="v/f4.mp4" aria-hidden="true"></video></div></div></article>
+  <article class="s end"><div class="tx"><h3>סרטון שמביא <em>צפיות ולקוחות</em></h3><p><b>52,000</b>צפיות, ו-3 לקוחות<br>למאמן אגרוף</p></div>
+   <a class="v" data-k="box" href="v/w-box.mp4" aria-label="לצפות בסרטון: מאמן אגרוף"><video muted loop playsinline preload="none" data-poster="img/r-box.webp" src="v/r-box.mp4" aria-hidden="true"></video><span class="play">0:45</span></a></article>
  </div>
+ <a class="btn wa" href="https://wa.me/972524713434">שלחו לי הודעה</a>
 </section>
 </main>
 <div class="pl" id="pl" role="dialog" aria-modal="true" aria-label="צפייה בסרטון" hidden>
@@ -329,12 +317,13 @@ h2 span{display:block;color:var(--acc-t)}
  TILT=.55,    // כמה המסלול נוטה: גדול יותר = הסרטון שמאחור גבוה יותר מעל הראש
  LEAN=.07,    // כמה הטבעת אלכסונית
  DASH=.3;     // כמה מהר עוברים מאחורי הראש (0 = קצב אחיד)
- var st=document.getElementById('st'),me=document.getElementById('me'),
+ var st=document.getElementById('st'),cv=document.getElementById('lines'),g=cv.getContext('2d'),dpr=1,me=document.getElementById('me'),
  p=document.getElementById('p'),pi=document.getElementById('pi'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,
  on=!calm,seen=true,raf=0,T=0,last=0,born=-1,S,A,
  ph=0,front=0,drag=null,held=false, // ph: איזה סרטון מקדימה (0 עד 5, וממשיך הלאה)
  C=[].slice.call(st.querySelectorAll('.w')).map(function(e){return{e:e,v:e.querySelector('video'),cap:e.querySelector('p'),sh:e.querySelector('i')}}),N=C.length;
  function size(){
+  dpr=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;
   S={w:st.clientWidth,h:st.clientHeight};A={d:me.offsetWidth/1.08};if(!raf)draw()}
  function ease(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)}
  function tick(now){
@@ -350,10 +339,25 @@ h2 span{display:block;color:var(--acc-t)}
   C.forEach(function(c,k){
    var a=(ph-k)*6.2832/N-(1-K)*2.2;a-=DASH*Math.sin(a); // לאט בחזית, מהר מאחורי הראש
    var z=Math.cos(a),x=Math.sin(a); // z: 1 בחזית, מינוס 1 מאחור
-   c.e.style.transform='translate('+x*R*K+'px,'+d*(.7+(z*TILT-z*z*.04+x*LEAN)*K)+'px) perspective(800px) rotateY('+(-36*x)+'deg) scale('+(.83+.27*z)*(.4+.6*K)+')';
+   c.x=S.w/2+x*R*K;c.y=d*(.7+(z*TILT-z*z*.04+x*LEAN)*K);c.z=z;
+   c.e.style.transform='translate('+(c.x-S.w/2)+'px,'+c.y+'px) perspective(800px) rotateY('+(-36*x)+'deg) scale('+(.83+.27*z)*(.4+.6*K)+')';
    c.e.style.zIndex=z>0?60+Math.round(z*40):Math.round(40+z*30);c.e.style.opacity=K;
    c.sh.style.opacity=Math.max(0,Math.min(.45,(.2-z)*.4));c.cap.style.opacity=Math.max(0,Math.min(1,(z+.1)*2.4));
-   c.e.classList.toggle('on',k===front&&K>.9)})}
+   c.e.classList.toggle('on',k===front&&K>.9)});
+  lines(d,R,K)}
+ // הקווים הסגולים: מאסף לכל סרטון, המסלול שהסרטונים נעים עליו, ונקודות אור שזורמות החוצה
+ function lines(d,R,K){
+  var W=cv.clientWidth,H=cv.clientHeight,cx=S.w/2,cy=d*.62,i,j;
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.translate(-cv.offsetLeft,-cv.offsetTop);g.lineCap='round';g.setLineDash([]);
+  for(j=-1;j<2;j++){g.beginPath();for(i=0;i<=72;i++){var a=i/72*6.2832,z=Math.cos(a),x=Math.sin(a),q=1+j*.13+(j?Math.sin(a*2+T*.5+j)*.03:0);
+    g.lineTo(cx+x*R*K*q,d*(.7+(z*TILT-z*z*.04+x*LEAN)*K*q))}
+   g.strokeStyle='#e58ad9';g.globalAlpha=j?.2*K:.55*K;g.lineWidth=j?1.2:2;g.stroke()}
+  C.forEach(function(c,k){for(j=-1;j<2;j++){
+   var dx=c.x-cx,dy=c.y-cy,l=Math.hypot(dx,dy)||1,b=(j*.2+Math.sin(T*.8+k*1.9+j)*.05)*l,mx=(cx+c.x)/2-dy/l*b,my=(cy+c.y)/2+dx/l*b;
+   g.beginPath();g.moveTo(cx,cy);g.quadraticCurveTo(mx,my,c.x,c.y);
+   if(!j){g.strokeStyle='#a8329a';g.globalAlpha=.3*K;g.lineWidth=9;g.stroke()}
+   g.strokeStyle=k===front?'#ffd9f6':'#e58ad9';g.globalAlpha=(j?.38:.95)*K;g.lineWidth=j?1.2:2.4;g.stroke();
+   if(!j&&!calm){g.setLineDash([10,l*1.3]);g.lineDashOffset=-((T*.45+k*.37)%1)*l*1.3;g.strokeStyle='#fff';g.globalAlpha=.9*K;g.lineWidth=3.4;g.stroke();g.setLineDash([])}}})}
  // אפשר גם לסובב באצבע
  st.addEventListener('pointerdown',function(e){drag={x:e.clientX,ph:ph};});
  addEventListener('pointermove',function(e){if(drag){ph=drag.ph+(e.clientX-drag.x)/(S.w*.36);if(!raf)draw()}});
@@ -377,7 +381,7 @@ h2 span{display:block;color:var(--acc-t)}
 /* הפתיחה המוקדמת. הזמנים באלפיות שנייה: קריאה, חצייה, טיסה ללוגו */
 (function(){
  var H=document.documentElement;if(H.className!=='pre')return;
- var READ=950,CROSS=550,FLY=500,box=document.getElementById('intro'),t=document.getElementById('ip'),a=document.getElementById('runner'),
+ var READ=600,CROSS=380,FLY=320,box=document.getElementById('intro'),t=document.getElementById('ip'),a=document.getElementById('runner'),
  logo=document.querySelector('.logo img'),t0=0,done=false,opened=false;
  function end(){if(done)return;done=true;H.className='';try{localStorage.setItem('am_intro','1')}catch(e){}if(!opened)restart()}
  function restart(){opened=true;heroRestart()}
@@ -463,103 +467,23 @@ if(document.readyState==='complete')lazyPosters();else addEventListener('load',l
   if(ax<12&&ay<12){v.paused?play():v.pause()}else if(Math.max(ax,ay)>45){load(i+((ay>ax?dy<0:dx>0)?1:-1))}});
  addEventListener('keydown',function(e){if(!open)return;if(e.key==='Escape')back();else if(e.target!==rg&&e.key==='ArrowLeft')load(i+1);else if(e.target!==rg&&e.key==='ArrowRight')load(i-1);else if(e.key===' '&&!e.target.closest('button,a,input')){e.preventDefault();v.paused?play():v.pause()}});
 })();
-/* התהליך: החוט נמשך עם הגלילה. LINE = באיזה גובה במסך נמצא הראש של החוט (0 למעלה, 1 למטה) */
+/* התהליך: השלבים מתחלפים לבד, הנמלה מראה כמה זמן נשאר, ונגיעה עוצרת. STAY = כמה זמן נשארים בשלב */
 (function(){
- var LINE=.64,ANT=true, // ANT=false: בלי הנמלה, רק החוט
- F=document.getElementById('flow'),NS='http://www.w3.org/2000/svg',calm=matchMedia('(prefers-reduced-motion:reduce)').matches,
- svg=document.createElementNS(NS,'svg'),bug=null,main,box=[],END=0,ready=false,side=[],marks=[],Y=[],STEP=6,total=0,cur=0,goal=0,raf=0,last=0,W=0,near=false;
- svg.setAttribute('class','th');svg.setAttribute('aria-hidden','true');
- svg.innerHTML='<defs><linearGradient id="thg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="900" spreadMethod="reflect"><stop offset="0" stop-color="#e58ad9"/><stop offset=".55" stop-color="#ffd9f6"/><stop offset="1" stop-color="#f0a04a"/></linearGradient></defs>';
- ['b','g','l'].forEach(function(){box.push(svg.appendChild(document.createElementNS(NS,'g')))}); // נקודות, זוהר, חוט
- F.insertBefore(svg,F.firstChild);F.classList.add('on');
- if(ANT&&!calm){bug=new Image();bug.src='img/ant-run.webp';bug.alt='';bug.className='bug';F.appendChild(bug)}
- // נקודות לאורך הקו במרחק קבוע D. חישוב ידני, כי המדידה של הדפדפן הקפיאה את הדף ליותר משנייה
- function walk(d,D){var P=[],x=0,y=0,left=0,n=0;
-  function to(X,Y){var l=Math.hypot(X-x,Y-y);if(!l)return;while(left<=l){P.push([x+(X-x)*left/l,y+(Y-y)*left/l]);left+=D}left-=l;n+=l;x=X;y=Y}
-  d.replace(/([MLQC])([^MLQC]*)/g,function(_,c,a){a=a.trim().split(/[ ,]+/).map(Number);var X=x,Y=y,i,t,u,N=24;
-   if(c==='M'){x=a[0];y=a[1]}else if(c==='L')to(a[0],a[1]);
-   else for(i=1;i<=N;i++){t=i/N;u=1-t;if(c==='Q')to(u*u*X+2*u*t*a[0]+t*t*a[2],u*u*Y+2*u*t*a[1]+t*t*a[3]);
-    else to(u*u*u*X+3*u*u*t*a[0]+3*u*t*t*a[2]+t*t*t*a[4],u*u*u*Y+3*u*u*t*a[1]+3*u*t*t*a[3]+t*t*t*a[5])}});
-  P.push([x,y]);P.n=n;return P}
- // כל חוט מחולק לקטעים קצרים, וכך בגלילה הטלפון מצייר מחדש רק את הקטע שזז
- function mk(d){var PART=300,D=3,add=function(k,d){var p=document.createElementNS(NS,'path');p.setAttribute('class','bgl'[k]);p.setAttribute('d',d);box[k].appendChild(p);return p},
-  P=walk(d,D),n=P.n,o={n:n,P:P,D:D,c:[]},i;add(0,d);
-  for(i=0;i<P.length-1;i+=PART/D){var pts=P.slice(i,i+PART/D+1),t='M'+pts.map(function(a){return a[0].toFixed(1)+' '+a[1].toFixed(1)}).join('L'),
-   g=add(1,t),l=add(2,t),m=Math.min(n,(i+pts.length-1)*D)-i*D;o.c.push({e:[g,l],a:i*D,z:Math.min(n,(i+pts.length-1)*D),n:m,s:-1})}
-  return o}
- function put(o,x){o.c.forEach(function(c){var k=x<=c.a?0:x>=c.z?1:(x-c.a)/(c.z-c.a);if(k===c.s)return;c.s=k;
-  c.e.forEach(function(p){p.style.visibility=k?'visible':'hidden';p.style.strokeDasharray=k===1?'none':c.n*k+' '+(c.n+50)})})}
- function at(x){var P=main.P,f=Math.max(0,x/main.D),i=Math.min(P.length-1,Math.floor(f)),a=P[i],b=P[Math.min(P.length-1,i+1)],k=f-i;return{x:a[0]+(b[0]-a[0])*k,y:a[1]+(b[1]-a[1])*k}}
- function build(){
-  W=F.clientWidth;var H=F.clientHeight,fb=F.getBoundingClientRect(),wide=innerWidth>=900,d='',px=0,py=0,probe=document.createElementNS(NS,'path');
-  [].slice.call(svg.querySelectorAll('path')).forEach(function(p){p.remove()});side=[];marks=[];
-  svg.setAttribute('width',W);svg.setAttribute('height',H);
-  function r(e){var b=e.getBoundingClientRect(),l=b.left-fb.left,t=b.top-fb.top;return{l:l,t:t,r:l+b.width,b:t+b.height,x:l+b.width/2,y:t+b.height/2,w:b.width}}
-  function len(){probe.setAttribute('d',d);return probe.getTotalLength()}
-  function mark(e){marks.push({e:e,at:len()})}
-  function M(x,y){d='M'+x+' '+y;px=x;py=y}
-  function C(a,b,c,e,x,y){d+='C'+[a,b,c,e,x,y].join(' ');px=x;py=y}
-  // קו ישר עם פינות מעוגלות, כמו בתרשים זרימה
-  function go(pts,R){pts=[[px,py]].concat(pts);for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],c=pts[i+1];
-    if(c){var u=Math.hypot(b[0]-a[0],b[1]-a[1])||1,v=Math.hypot(c[0]-b[0],c[1]-b[1])||1,q=Math.min(R,u/2,v/2);
-     d+='L'+(b[0]-(b[0]-a[0])/u*q)+' '+(b[1]-(b[1]-a[1])/u*q)+'Q'+b[0]+' '+b[1]+' '+(b[0]+(c[0]-b[0])/v*q)+' '+(b[1]+(c[1]-b[1])/v*q)}
-    else d+='L'+b[0]+' '+b[1]}px=pts[pts.length-1][0];py=pts[pts.length-1][1]}
-  // הפקעת: הבלגן שלפני התהליך
-  var k=r(F.querySelector('.knot')),kw=wide?120:88,kh=k.b-k.t,i,n=90;
-  for(i=0;i<=n;i++){var t=i/n,e=Math.sin(Math.PI*t),x=k.x+Math.sin(t*31)*kw*e+Math.sin(t*13)*kw*.35*e,y=k.t+34+kh*.62*t+Math.cos(t*23)*kh*.24*e;if(!i)M(x,y);else d+='L'+x.toFixed(1)+' '+y.toFixed(1)}
-  px=x;py=y;
-  var R=wide?34:20,S=[].slice.call(F.querySelectorAll('.s'));
-  S.forEach(function(s,i){
-   var h=r(s.querySelector('h3 span')),nd=s.querySelector('.nd'),N=r(nd),ex=wide?h.r+44:W-11,sy=h.y+3,top=wide?h.t-48:py+(h.t-py)*.5;
-   go([[px,top],[ex,top],[ex,sy],[h.r,sy]],R);
-   // המחיקה של הבעיה
-   C(h.r-h.w*.3,sy-5,h.l+h.w*.35,sy+6,h.l-6,sy-1);marks.push({e:s.querySelector('.pb'),at:len(),c:'done'});
-   if(wide)go([[N.r,N.y]],R);else go([[11,sy-1],[11,N.y],[N.l,N.y]],R);
-   mark(nd);
-   var v=s.querySelector('.v');
-   if(s.classList.contains('fork')){
-    var o=s.querySelectorAll('.op'),a=r(o[0]),b=r(o[1]),V=r(v),m1=(N.b+a.t)/2,m2=(a.b+V.t)/2;
-    d+='L'+N.x+' '+N.b;px=N.x;py=N.b;var l0=len();
-    go([[N.x,m1],[a.x,m1],[a.x,a.t]],R);mark(o[0]);marks.push({e:o[1],at:len()});d+='L'+a.x+' '+a.b;py=a.b;go([[a.x,m2],[N.x,m2],[N.x,V.t]],R);mark(v);
-    var l1=len(),f='M'+N.x+' '+N.b,sv=d;d=f;px=N.x;py=N.b;go([[N.x,m1],[b.x,m1],[b.x,b.t]],R);d+='L'+b.x+' '+b.b;py=b.b;go([[b.x,m2],[N.x,m2],[N.x,V.t]],R);
-    side.push({d:d,a:l0,z:l1});d=sv+'L'+V.x+' '+V.b;px=V.x;py=V.b;
-   }else{
-    var L=[].slice.call(s.querySelectorAll('li')),rx=r(L[0]).r-23;
-    d+='L'+rx+' '+N.b;px=rx;py=N.b;
-    L.forEach(function(e,j){var q=r(e);go([[rx,q.t+13]],R);mark(e);if(j===1)mark(v)});
-    var bot=Math.max(r(v).b,r(L[L.length-1]).b);if(wide)go([[rx,bot+8]],R)}
-  });
-  // הסוף: החוט הופך למסגרת של הסרטון המוכן
-  var E=F.querySelector('.end'),nd=E.querySelector('.nd'),N=r(nd),f=r(E.querySelector('.fr')),mid=N.t-(wide?48:40),q=22,b=2;
-  go([[px,mid],[N.x,mid],[N.x,N.t]],R);mark(nd);d+='L'+N.x+' '+N.b;px=N.x;py=N.b;
-  go([[f.x,f.t+b],[f.l+b,f.t+b],[f.l+b,f.b-b],[f.r-b,f.b-b],[f.r-b,f.t+b],[f.x,f.t+b]],q);mark(E.querySelector('.v'));
-  marks[marks.length-1].at-=(f.b-f.t);END=marks[marks.length-2].at+30;
-  main=mk(d);total=main.n;side.forEach(function(s){s.o=mk(s.d)});
-  // לכל אורך של חוט: כמה נמוך הוא הגיע
-  Y=[];for(var z=0,mx=0;z<=total;z+=STEP){mx=Math.max(mx,at(z).y);Y.push(mx)}
-  if(calm)cur=total;aim();draw()}
- function aim(){var y=innerHeight*LINE-F.getBoundingClientRect().top,a=0,b=Y.length;while(a<b){var m=(a+b)>>1;if(Y[m]<=y)a=m+1;else b=m}goal=calm||a>=Y.length?total:Math.max(0,(a-1)*STEP);if(goal>END)goal=total} // המסגרת של הסרטון המוכן נסגרת בתנועה אחת
- function draw(){
-  put(main,cur);side.forEach(function(s){put(s.o,(cur-s.a)/(s.z-s.a)*s.o.n)});
-  marks.forEach(function(m){var k=cur>=m.at-2;if(k===m.k)return;m.k=k;m.e.classList.toggle(m.c||'lit',k);var v=m.e.classList.contains('v')&&m.e.querySelector('video');if(v)film(v)});
-  if(bug){var p=at(cur),q=at(Math.max(0,cur-14)),dx=p.x-q.x,dy=p.y-q.y,g;
-   if(Math.hypot(dx,dy)<30&&Math.hypot(dx,dy)>1){g=Math.atan2(dy,dx)*57.3+90;var o=bug.g||0,df=((g-o)%360+540)%360-180;bug.g=o+df*.3}
-   if(cur>=total-1)bug.g=0;bug.style.zIndex=cur>END?2:-1;
-   bug.style.transform='translate('+p.x+'px,'+p.y+'px) rotate('+((bug.g||0)+Math.sin(cur/9)*5)+'deg)'}}
- function tick(now){raf=0;var dt=Math.min(.05,(now-(last||now-16))/1000);last=now;var df=goal-cur,mv=df*(1-Math.exp(-dt*4.5)),cap=(900+Math.abs(df)*1.6)*dt;
-  cur+=Math.max(-cap,Math.min(cap,mv));if(Math.abs(goal-cur)<.6)cur=goal;draw();if(cur!==goal)raf=requestAnimationFrame(tick);else last=0}
- function kick(){if(calm||!main)return;aim();if(cur!==goal&&!raf)raf=requestAnimationFrame(tick)}
- addEventListener('scroll',kick,{passive:true});
- var tm=0;new ResizeObserver(function(){clearTimeout(tm);tm=setTimeout(function(){if(ready){build();kick()}},80)}).observe(F);
- // החוט מחושב אחרי שהפתיחה כבר על המסך, כדי לא לעכב אותה. מי שגולל מהר מקבל אותו מיד
- function first(){if(ready)return;ready=true;build();kick()}
- addEventListener('load',function(){setTimeout(first,1200)});
- var soon=new IntersectionObserver(function(a){if(a[0].isIntersecting){soon.disconnect();first()}},{rootMargin:'1200px 0px'});soon.observe(F);
- // סרטון מתנגן רק כשרואים אותו וכשהחוט כבר הגיע אליו. נטען קצת לפני, כדי שלא יתעכב
- if(!calm){[].forEach.call(F.querySelectorAll('video'),function(v){
-  new IntersectionObserver(function(a){v.seen=a[a.length-1].isIntersecting;film(v)},{threshold:.15}).observe(v);
-  var pre=new IntersectionObserver(function(a){if(a[0].isIntersecting){v.preload='auto';pre.disconnect()}},{rootMargin:'900px 0px'});pre.observe(v)})}
- function film(v){if(calm)return;if(v.seen&&v.parentNode.classList.contains('lit')){var q=v.play();if(q)q.catch(function(){})}else v.pause()}
+ var STAY=5500,F=document.getElementById('flow'),nav=document.getElementById('nav'),tr=document.getElementById('track'),ln=nav.querySelector('.line'),
+ B=[].slice.call(nav.querySelectorAll('button')),S=[].slice.call(tr.children),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,
+ cur=-1,auto=!calm,seen=false,timer=0,lock=0;
+ function walk(p,ms){ln.style.setProperty('--t',ms+'ms');ln.style.setProperty('--p',p/(S.length-1))}
+ function film(){S.forEach(function(s,k){var v=s.querySelector('video');if(k===cur&&seen&&!calm){var q=v.play();if(q)q.catch(function(){})}else v.pause()})}
+ function next(){clearTimeout(timer);if(auto&&seen&&cur<S.length-1){walk(cur+1,STAY);timer=setTimeout(function(){go(cur+1)},STAY)}else walk(Math.max(0,cur),400)}
+ function show(i){if(i===cur)return;cur=i;S.forEach(function(s,k){s.classList.toggle('on',k===i)});
+  B.forEach(function(b,k){b.className=k===i?'now':k<i?'was':'';if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});film();next()}
+ function go(i){lock=Date.now()+700;tr.scrollBy({left:S[i].getBoundingClientRect().left-tr.getBoundingClientRect().left,behavior:calm?'auto':'smooth'});show(i)}
+ function stop(){if(auto){auto=false;next()}}
+ B.forEach(function(b,i){b.addEventListener('click',function(){stop();go(i)})});
+ tr.addEventListener('pointerdown',function(){lock=0;stop()});tr.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){lock=0;stop()}},{passive:true});
+ nav.addEventListener('keydown',function(e){var d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0,i=cur+d;if(d&&S[i]){e.preventDefault();stop();go(i);B[i].focus()}});
+ tr.addEventListener('scroll',function(){if(Date.now()<lock)return;show(Math.max(0,Math.min(S.length-1,Math.round(Math.abs(tr.scrollLeft)/tr.clientWidth))))},{passive:true});
+ new IntersectionObserver(function(a){seen=a[a.length-1].isIntersecting;if(seen&&cur<0)show(0);else{film();next()}},{threshold:.35}).observe(tr);
 })();
 </script>
 </body>
