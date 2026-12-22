@@ -50,29 +50,28 @@ h1 span{display:block;color:var(--acc-t);white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (max-width:389px){:root{--h1:39px}}
 /* הבמה: אסף במרכז, ו-6 הסרטונים מקיפים אותו, עוברים מאחוריו ולפניו. כל המידות יחסיות ל---d, הרוחב של אסף */
-.media{position:relative;isolation:isolate;flex:1 1 0;min-height:300px;margin-top:52px}
-#web{position:absolute;left:0;top:-52px;width:100%;height:calc(100% + 52px);pointer-events:none;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
+.media{position:relative;isolation:isolate;flex:1 1 0;min-height:300px;margin-top:60px}
 .st{position:absolute;inset:0;container-type:size;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .w{position:absolute;left:50%;top:0;width:calc(var(--d)*.4);aspect-ratio:9/16;translate:-50% -50%;border-radius:calc(var(--d)*.05);overflow:hidden;background:#2a2735;box-shadow:0 14px 34px #000a;will-change:transform;container-type:inline-size}
 .w video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.w p{position:absolute;inset:auto 0 0;padding:34cqw 7.5cqw 6.5cqw;background:linear-gradient(#0b0a1000,#0b0a10b8 42%,#0b0a10f2);font-weight:700;font-size:max(13px,9.6cqw);line-height:1.22}
+.w p{position:absolute;inset:auto 0 0;padding:34cqw 7.5cqw 6.5cqw;background:linear-gradient(#0b0a1000,#0b0a10b8 42%,#0b0a10f2);font-weight:700;font-size:max(12px,9.6cqw);line-height:1.22}
 .w b{display:block;font-weight:900;font-size:23cqw;line-height:1;letter-spacing:-.03em;margin-bottom:3px}
 .w .n{font-weight:900;font-size:12.5cqw;line-height:1.12}
 .w i{position:absolute;inset:0;background:var(--bg);opacity:0}
 .w::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px #e58ad9;opacity:0;transition:opacity .35s}
 .w.on::after{opacity:1}
-.st>*{--d:min(76cqw,65cqh)}
+.st>*{--d:min(72cqw,61cqh)}
 .st::before{content:"";position:absolute;left:50%;top:44%;width:150cqw;aspect-ratio:1;max-width:1000px;translate:-50% -50%;background:radial-gradient(closest-side,#4a2857,#14121c00);opacity:.75;pointer-events:none}
-.me{position:absolute;z-index:50;left:50%;top:0;width:calc(var(--d)*1.08);height:auto;translate:-50% 0;pointer-events:none;transition:transform .7s cubic-bezier(.16,.9,.25,1),opacity .5s}
+.me{position:absolute;z-index:50;left:50%;top:calc(var(--d)*.11);width:calc(var(--d)*1.08);height:auto;translate:-50% 0;pointer-events:none;transition:transform .7s cubic-bezier(.16,.9,.25,1),opacity .5s}
 .wait .me{transform:translateY(24px) scale(.94);opacity:0}
 .logo img{filter:brightness(1.4)}
 .pre .logo img{visibility:hidden}
-.pause{z-index:120;top:-46px;left:12px}.txt{margin-top:var(--s2)}
+.pause{z-index:120;top:-54px;left:12px}.txt{margin-top:var(--s2)}
 @media (min-width:900px){
+.st>*{--d:min(58cqw,61cqh)!important}
 :root{--h1:clamp(46px,4.7vw,72px)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s3);padding:0 max(var(--s4),calc((100vw - 1280px)/2))}
 .media{order:2;margin:0;height:min(90vh,780px,60vw);width:min(54vw,740px)}
-#web{left:-12%;top:-8%;width:124%;height:116%;-webkit-mask:radial-gradient(closest-side,#000 62%,#0000);mask:radial-gradient(closest-side,#000 62%,#0000)}
 .pause{top:auto;bottom:0;left:0;background:#14121ccc}
 .txt{text-align:right;padding:0;margin:0}.sub{margin:var(--s3) 0 var(--s4)}
 .btn{display:inline-grid;padding:0 var(--s4)}
@@ -239,7 +238,6 @@ h2 span{display:block;color:var(--acc-t)}
 <section class="hero">
  <div class="logo"><img src="img/ant-run.webp" alt="" width="30" height="36">antmotion</div>
  <div class="media">
-  <canvas id="web" aria-hidden="true"></canvas>
   <div class="st wait" id="st">
   <div class="w" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/h-box.webp" data-src="v/h-box.mp4"></video><p><b>52,000</b>צפיות<br>ו-3 לקוחות</p><i></i></div>
   <div class="w" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/h-pong.webp" data-src="v/h-pong.mp4"></video><p><b>38,000</b>צפיות בעמוד<br>ו-3 לקוחות</p><i></i></div>
@@ -327,15 +325,17 @@ h2 span{display:block;color:var(--acc-t)}
  var WA='972524713434';
  window.waLink=function(t){return WA?'https://wa.me/'+WA+'?text='+encodeURIComponent(t):'https://ig.me/m/antmotion.il'};
  [].forEach.call(document.querySelectorAll('#cta,.wa'),function(a){a.href=waLink('היי אסף, הגעתי מהאתר ואשמח לשמוע על סרטון לעסק שלי')});
- var TURN=24,TILT=.4; // שניות לסיבוב מלא, וכמה המסלול נוטה (כמו בסצנה של דן)
- var st=document.getElementById('st'),cv=document.getElementById('web'),g=cv.getContext('2d'),me=document.getElementById('me'),
+ var TURN=24, // שניות לסיבוב מלא
+ TILT=.55,    // כמה המסלול נוטה: גדול יותר = הסרטון שמאחור גבוה יותר מעל הראש
+ LEAN=.07,    // כמה הטבעת אלכסונית
+ DASH=.3;     // כמה מהר עוברים מאחורי הראש (0 = קצב אחיד)
+ var st=document.getElementById('st'),me=document.getElementById('me'),
  p=document.getElementById('p'),pi=document.getElementById('pi'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,
- on=!calm,seen=true,raf=0,T=0,last=0,born=-1,ox=0,oy=0,S,A,dpr,
- ph=0,front=0,hit=-9,drag=null,held=false, // ph: איזה סרטון מקדימה (0 עד 5, וממשיך הלאה)
+ on=!calm,seen=true,raf=0,T=0,last=0,born=-1,S,A,
+ ph=0,front=0,drag=null,held=false, // ph: איזה סרטון מקדימה (0 עד 5, וממשיך הלאה)
  C=[].slice.call(st.querySelectorAll('.w')).map(function(e){return{e:e,v:e.querySelector('video'),cap:e.querySelector('p'),sh:e.querySelector('i')}}),N=C.length;
  function size(){
-  dpr=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;ox=cv.offsetLeft;oy=cv.offsetTop;
-  S={w:st.clientWidth,h:st.clientHeight};A={x:S.w/2,d:me.offsetWidth/1.08};if(!raf)draw()}
+  S={w:st.clientWidth,h:st.clientHeight};A={d:me.offsetWidth/1.08};if(!raf)draw()}
  function ease(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)}
  function tick(now){
   raf=0;if(!on||!seen||held||document.hidden)return;
@@ -344,33 +344,16 @@ h2 span{display:block;color:var(--acc-t)}
   if(born>=0&&!drag)ph+=dt*N/TURN;
   draw();raf=requestAnimationFrame(tick)}
  function draw(){
-  var W=cv.clientWidth,H=cv.clientHeight,age=calm?9:born<0?-1:T-born,G=ease(age/1.1),
-  d=A.d,K=ease(age/1.3),R=Math.min(d*.9,S.w/2-(innerWidth<900?0:d*.17)),cx=A.x,cy=d*.34,i,j,f=((Math.round(ph)%N)+N)%N;
-  if(f!==front){front=f;hit=T}
-  if(age>=0)st.classList.remove('wait');
+  var age=calm?9:born<0?-1:T-born,d=A.d,K=ease(age/1.3),wide=innerWidth>=900,
+  R=wide?Math.min(d*.92,S.w/2-d*.14):Math.min(d*.92,S.w*.54),f=((Math.round(ph)%N)+N)%N;
+  front=f;if(age>=0)st.classList.remove('wait');
   C.forEach(function(c,k){
-   var a=(ph-k)*6.2832/N-(1-K)*2.2,z=Math.cos(a); // z: 1 בחזית, מינוס 1 מאחור
-   c.x=cx+Math.sin(a)*R*K;c.y=d*.64+(.11+z*TILT)*d*K;c.d=z;
-   c.e.style.transform='translate('+(c.x-S.w/2)+'px,'+c.y+'px) scale('+(.86+.24*z)*(.4+.6*K)+')';
+   var a=(ph-k)*6.2832/N-(1-K)*2.2;a-=DASH*Math.sin(a); // לאט בחזית, מהר מאחורי הראש
+   var z=Math.cos(a),x=Math.sin(a); // z: 1 בחזית, מינוס 1 מאחור
+   c.e.style.transform='translate('+x*R*K+'px,'+d*(.7+(z*TILT-z*z*.04+x*LEAN)*K)+'px) perspective(800px) rotateY('+(-36*x)+'deg) scale('+(.83+.27*z)*(.4+.6*K)+')';
    c.e.style.zIndex=z>0?60+Math.round(z*40):Math.round(40+z*30);c.e.style.opacity=K;
-   c.sh.style.opacity=Math.max(0,Math.min(.6,(.35-z)*.45));c.cap.style.opacity=Math.max(0,Math.min(1,(z+.1)*2.4));
-   c.e.classList.toggle('on',k===front&&K>.9)});
-  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.translate(-ox,-oy);if(!G)return;
-  // הקורים: מסתובבים יחד עם הסרטונים, ורועדים כשסרטון מגיע לחזית
-  var M=12,R=Math.hypot(W,H)*.6,P=[],w=T-hit,sh=w>0&&w<1.4?Math.exp(-w*3.4)*5:0,
-  gr=g.createRadialGradient(cx,cy,20,cx,cy,R);gr.addColorStop(0,'#f0a04a');gr.addColorStop(.3,'#e58ad9');gr.addColorStop(1,'#6a4bb000');
-  g.strokeStyle=gr;g.lineWidth=1;g.globalAlpha=.4;g.beginPath();
-  for(i=0;i<M;i++){P[i]=[];var an=i/M*6.2832-ph*6.2832/N+Math.sin(i*2.4)*.07;
-   for(j=0;j<=7;j++){var rr=(.12+.125*j)*R*(1+Math.sin(i*3.1+j)*.05)*G,n=Math.sin(w*26-j*1.5)*sh;
-    P[i][j]=[cx+Math.cos(an)*rr-Math.sin(an)*n,cy+(Math.sin(an)*rr+Math.cos(an)*n)*.86]}
-   g.moveTo(cx,cy);for(j=0;j<=7;j++)g.lineTo(P[i][j][0],P[i][j][1])}
-  for(j=0;j<7;j++)for(i=0;i<M;i++){var a=P[i][j],b=P[(i+1)%M][j],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;g.moveTo(a[0],a[1]);g.quadraticCurveTo(mx+(cx-mx)*.13,my+(cy-my)*.13,b[0],b[1])}
-  g.stroke();
-  // החוט שמחזיק כל סרטון, מאחורי אסף
-  g.lineCap='round';C.forEach(function(c,k){var l=Math.hypot(c.x-cx,c.y-cy)||1,b=Math.sin(T*1.1+k)*3+Math.sin(w*34)*sh*(k===front?1.4:.4),nx=-(c.y-cy)/l*b,ny=(c.x-cx)/l*b;
-   function path(){g.beginPath();g.moveTo(cx,cy);g.quadraticCurveTo((cx+c.x)/2+nx,(cy+c.y)/2+ny,c.x,c.y);g.stroke()}
-   g.globalAlpha=.16+.12*c.d;g.strokeStyle='#e58ad9';g.lineWidth=7;path();
-   g.globalAlpha=.7+.3*c.d;g.strokeStyle=k===front?'#ffd9f6':'#e58ad9';g.lineWidth=1.9+.7*c.d;path()})}
+   c.sh.style.opacity=Math.max(0,Math.min(.45,(.2-z)*.4));c.cap.style.opacity=Math.max(0,Math.min(1,(z+.1)*2.4));
+   c.e.classList.toggle('on',k===front&&K>.9)})}
  // אפשר גם לסובב באצבע
  st.addEventListener('pointerdown',function(e){drag={x:e.clientX,ph:ph};});
  addEventListener('pointermove',function(e){if(drag){ph=drag.ph+(e.clientX-drag.x)/(S.w*.36);if(!raf)draw()}});
