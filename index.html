@@ -47,6 +47,9 @@ h1 span{display:block;color:var(--acc-t);white-space:nowrap}
 .btn{display:grid;place-items:center;height:60px;border-radius:30px;background:var(--acc);color:#fff;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 8px 24px #0006}
 .btn:active{transform:translateY(1px)}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
+.skip{position:fixed;z-index:200;top:8px;right:8px;padding:12px 20px;border-radius:12px;background:#fff;color:#14121c;font-weight:700;transform:translateY(-200%)}
+.skip:focus{transform:none}
+main:focus{outline:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (max-width:389px){:root{--h1:39px}}
 /* הבמה: אסף במרכז, ו-6 הסרטונים מקיפים אותו, עוברים מאחוריו ולפניו. כל המידות יחסיות ל---d, הרוחב של אסף */
@@ -174,10 +177,10 @@ h1 span{display:block;color:var(--acc-t);white-space:nowrap}
 h2{font-size:clamp(36px,10.2vw,68px);font-weight:900;line-height:1.04;letter-spacing:-.015em}
 h2 span{display:block;color:var(--acc-t)}
 /* התהליך: מסך אחד. חוט עם 5 תחנות, הנמלה הולכת עליו, וכל תחנה מראה בעיה שנמחקת ואיך פותרים אותה */
-.flow{background:var(--bg);padding:var(--s5) 0;overflow:hidden;overflow:clip}
+.flow{background:var(--bg);padding:var(--s4) 0;overflow:hidden;overflow:clip}
 .flow h2{font-size:clamp(32px,9.4vw,60px);text-align:center;padding:0 var(--s3)}
-.flow h2 small{display:block;font-size:max(18px,.42em);font-weight:700;line-height:1.3;letter-spacing:0;margin-top:12px;text-wrap:balance}
-.nav{position:relative;display:grid;grid-template-columns:repeat(5,1fr);max-width:760px;margin:var(--s3) auto;padding:0 var(--s1)}
+.flow h2 small{display:block;font-size:max(18px,.42em);font-weight:700;line-height:1.3;letter-spacing:0;margin-top:var(--s1);text-wrap:balance}
+.nav{position:relative;display:grid;grid-template-columns:repeat(5,1fr);max-width:760px;margin:var(--s2) auto;padding:0 var(--s1)}
 .nav button{position:relative;z-index:1;border:0;background:none;color:var(--mut);font:700 16px/1 Heebo,Arial,sans-serif;padding:0 0 6px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .3s}
 .nav button::before{content:"";width:18px;height:18px;margin-top:9px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px #5b5470;transition:background .3s,box-shadow .3s}
 .nav .was::before,.nav .now::before{background:#ffd9f6;box-shadow:0 0 0 5px #a8329a80}
@@ -215,7 +218,20 @@ h2 span{display:block;color:var(--acc-t)}
 .end p b{display:block;font-size:clamp(42px,12vw,72px);font-weight:900;line-height:1;letter-spacing:-.03em;margin-top:var(--s2)}
 .end p{font-weight:700;font-size:18px;line-height:1.35}
 .end .v{aspect-ratio:9/16;border-radius:20px;color:#fff;box-shadow:0 0 0 4px #e58ad9,0 0 0 11px #a8329a55;margin:12px}
-.flow .btn{margin:var(--s3) var(--s3) 0}
+/* הכפתור נצמד לתחתית המסך כל עוד נמצאים בשלבים */
+.go{position:sticky;z-index:5;bottom:0;display:flex;gap:10px;max-width:608px;margin:0 auto;padding:var(--s3) var(--s3) calc(14px + env(safe-area-inset-bottom));background:linear-gradient(#14121c00,#14121cf2 26%)}
+.go [hidden]{display:none!important}
+.go button{border:0;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.go svg{display:block;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.go .next{flex:1;display:flex;align-items:center;justify-content:space-between;height:80px;padding:0 24px 0 12px;border-radius:40px;background:#ffd9f6;color:#2a1735;text-align:right;box-shadow:0 0 0 6px #a8329a66,0 14px 34px #a8329a59;transition:transform .12s}
+.go .next:active{transform:scale(.97)}
+.go .next small{display:block;font-size:16px;font-weight:700;line-height:1.2;color:#6b1f62}
+.go .next b{display:block;font-size:25px;font-weight:900;line-height:1.2}
+.go .next i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--acc);color:#fff}
+.go .back{flex:none;width:80px;height:80px;border-radius:50%;background:#2a2735;color:#fff;display:grid;place-items:center}
+.go .btn{flex:1;height:80px;border-radius:40px;font-size:22px}
+@keyframes nudge{50%{transform:translateX(-9px)}}
+.go.hint .next i{animation:nudge .8s 1.8s 4 ease-in-out}
 @media (min-width:900px){
 .flow{padding:var(--s5) 0}.flow h2 span{display:inline}.nav{margin:var(--s4) auto var(--s3)}
 .nav button{font-size:20px;height:68px}.line img{width:42px;height:53px;right:-21px;top:-25px}
@@ -224,7 +240,7 @@ h2 span{display:block;color:var(--acc-t)}
 .s .in{display:contents}.s h3,.s .y,.s .tx{grid-column:1}.s .v{grid-area:1/2/4/3}
 .s .y{min-height:0;font-size:20px}.s .tx{margin-top:var(--s3)}.s li{font-size:21px}.s li::before{top:6px}
 .end .tx{grid-row:1/4;margin:0}.end .v{width:200px;justify-self:center}.end p{font-size:22px}
-.flow .btn{display:grid;width:max-content;margin:var(--s4) auto 0}
+.go{margin-top:var(--s2)}
 }
 @media (prefers-reduced-motion:reduce){.flow *,.flow *::before,.flow *::after{transition:none!important}}
 /* הסיום: אסף, כמה מילים שלו, ושתי שאלות שכותבות את ההודעה */
@@ -265,9 +281,10 @@ h2 span{display:block;color:var(--acc-t)}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">דילוג לתוכן</a>
 <div class="intro" id="intro" aria-hidden="true"><p id="ip">העליתם סרטון.<span>אף אחד לא פנה.</span></p></div>
 <img class="runner" id="runner" src="img/ant-run.webp" alt="" loading="lazy">
-<main>
+<main id="main" tabindex="-1">
 <section class="hero">
  <div class="logo"><img src="img/ant-run.webp" alt="" width="30" height="36">antmotion</div>
  <div class="media">
@@ -281,7 +298,7 @@ h2 span{display:block;color:var(--acc-t)}
   <div class="w" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/h-trip.webp" data-src="v/h-trip.mp4"></video><p><b>330,000</b>צפיות בסרטון<br>של אסף עצמו</p><i></i></div>
   <img class="me" id="me" src="img/asaf.webp" alt="אסף נזרי" width="760" height="736">
   </div>
-  <button class="pause" id="p" type="button" aria-label="עצירת הסרטון"><svg viewBox="0 0 18 18" aria-hidden="true"><path id="pi" d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button>
+  <button class="pause" id="p" data-pause type="button" aria-label="עצירת התנועה"><svg viewBox="0 0 18 18" aria-hidden="true"><path id="pi" d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button>
  </div>
  <div class="txt">
   <h1>סרטונים שמביאים <span>צפיות ולקוחות</span></h1>
@@ -316,6 +333,7 @@ h2 span{display:block;color:var(--acc-t)}
  <h2>למה הסרטונים שלכם <span>לא עובדים?</span><small>ואיך אפשר לפתור את זה בעזרת התהליך שלי</small></h2>
  <div class="nav" id="nav"><div class="line" aria-hidden="true"><i></i><span><img src="img/ant-run.webp" alt="" loading="lazy" width="34" height="43"></span></div>
   <button type="button">רעיון</button><button type="button">הדרכה</button><button type="button">צילום</button><button type="button">עריכה</button><button type="button">תוצאה</button></div>
+ <div class="deck">
  <div class="track" id="track">
   <article class="s"><h3><span>לא יודעים מה להגיד</span></h3><p class="y">הצופה לא מבין למה לפנות דווקא אליכם, וממשיך הלאה.</p>
    <div class="in"><div class="tx"><b class="nd">רעיון ותסריט</b><ol><li>מדברים על העסק שלכם</li><li>בוחרים רעיון לסרטון</li><li>כותבים תסריט ביחד</li></ol></div>
@@ -332,7 +350,10 @@ h2 span{display:block;color:var(--acc-t)}
   <article class="s end"><div class="tx"><h3>סרטון שמביא <em>צפיות ולקוחות</em></h3><p><b>52,000</b>צפיות, ו-3 לקוחות<br>למאמן אגרוף</p></div>
    <a class="v" data-k="box" href="v/w-box.mp4" aria-label="לצפות בסרטון: מאמן אגרוף"><video muted loop playsinline preload="none" data-poster="img/r-box.webp" src="v/r-box.mp4" aria-hidden="true"></video><span class="play">0:45</span></a></article>
  </div>
- <a class="btn wa" href="https://wa.me/972524713434">שלחו לי הודעה</a>
+ <div class="go" id="go"><button class="back" type="button" aria-label="לשלב הקודם" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="next" type="button"><span><small></small><b></b></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></i></button>
+  <a class="btn wa" href="https://wa.me/972524713434" hidden>שלחו לי הודעה</a></div>
+ </div>
 </section>
 <section class="bye" id="bye">
  <div class="pic"><svg viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C250 60 380 330 500 330S780 40 1000 150M0 300C220 380 380 300 500 330S800 420 1000 260M0 210C200 200 400 400 500 330S820 190 1000 60"/></svg><img src="img/asaf-l.webp" alt="אסף נזרי" width="1000" height="969" loading="lazy"></div>
@@ -340,16 +361,16 @@ h2 span{display:block;color:var(--acc-t)}
   <h2>היי, אני אסף</h2>
   <!-- TODO: להחליף במילים של אסף, ולמחוק את המחלקה todo -->
   <p class="word todo">כאן ייכנסו 2–3 משפטים של אסף, מהלב.</p>
-  <form id="ask">
+  <div id="ask">
    <fieldset class="ask"><legend>כמה סרטונים אתם צריכים?</legend><div class="w3"><label><input type="radio" name="n" value="אשמח לסרטון אחד לעסק שלי.">סרטון אחד</label><label><input type="radio" name="n" value="אשמח לכמה סרטונים לעסק שלי.">כמה סרטונים</label><label><input type="radio" name="n" value="אשמח להתייעץ כמה סרטונים צריך לעסק שלי.">עוד לא יודעים</label></div></fieldset>
    <fieldset class="ask"><legend>מה הכי קשה לכם?</legend><div><label><input type="radio" name="h" value="הכי קשה לי לדעת מה להגיד.">לדעת מה להגיד</label><label><input type="radio" name="h" value="הכי קשה לי לדבר מול המצלמה.">לדבר מול המצלמה</label><label><input type="radio" name="h" value="הכי קשה לי לצלם מקצועי.">לצלם מקצועי</label><label><input type="radio" name="h" value="הכי קשה לי לבלוט מול אחרים.">לבלוט מול אחרים</label></div></fieldset>
-  </form>
+  </div>
   <div class="msg"><small>ההודעה שלכם כבר כתובה:</small><p id="msg" aria-live="polite">היי אסף, הגעתי מהאתר ואשמח לשמוע על סרטון לעסק שלי.</p></div>
   <a class="btn" id="send" href="https://wa.me/972524713434" target="_blank" rel="noopener">שלחו לי בוואטסאפ</a>
  </div>
 </section>
 </main>
-<footer class="foot">אסף נזרי, antmotion<br><a href="https://www.instagram.com/antmotion.il/" target="_blank" rel="noopener">העבודות שלי באינסטגרם</a></footer>
+<footer class="foot">אסף נזרי, antmotion<br><a href="https://www.instagram.com/antmotion.il/" target="_blank" rel="noopener">העבודות שלי באינסטגרם</a><br>סקיצה שהכין Next Point. זה לא האתר הרשמי של העסק.</footer>
 <a class="float wa" id="float" href="https://wa.me/972524713434"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 19z"/></svg>וואטסאפ</a>
 <div class="pl" id="pl" role="dialog" aria-modal="true" aria-label="צפייה בסרטון" hidden>
  <div class="scr"><button class="x" type="button" aria-label="סגירה"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg></button><span class="n"></span>
@@ -416,7 +437,9 @@ h2 span{display:block;color:var(--acc-t)}
  function run(){var go=on&&seen&&!held&&!document.hidden;last=0;if(go&&!raf)raf=requestAnimationFrame(tick);
   C.forEach(function(c){var v=c.v;if(!v.src)return;if(go){var q=v.play();if(q)q.catch(function(){})}else v.pause()});
   pi.setAttribute('d',on?'M3 2h4v14H3zM11 2h4v14h-4z':'M4 2l12 7-12 7z');p.setAttribute('aria-label',on?'עצירת התנועה':'הפעלת התנועה')}
- p.addEventListener('click',function(){on=!on;calm=false;if(on&&born<0)born=T-3;run()});
+ // העצירה תופסת את כל הדף: הסיבוב, המניפה וכל הסרטונים שרצים בלולאה
+ document.addEventListener('play',function(e){if(window.still&&e.target.loop)e.target.pause()},true);
+ p.addEventListener('click',function(){on=!on;window.still=!on;[].forEach.call(document.querySelectorAll('.proof video,.flow video'),function(v){if(!on)v.pause();else{var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)v.play().catch(function(){})}});calm=false;if(on&&born<0)born=T-3;run()});
  document.addEventListener('visibilitychange',run);
  // הסרטונים של הפתיחה יורדים אחד אחרי השני, אחרי שהדף כבר מוכן. עד אז רואים את התמונה
  (function(){var i=0,go=function(){var c=C[i++];if(!c)return;var ok=false,next=function(){if(!ok){ok=true;go()}};
@@ -467,7 +490,7 @@ window.lazyPosters=function(){var MORE=900,io=new IntersectionObserver(function(
  fan=document.getElementById('fan'),cards=[].slice.call(fan.children),dots=document.getElementById('dots').children,
  path=document.getElementById('path'),st=[].slice.call(path.children),c=0,timer=0,seen=false,held=false,sx=0,sy=0,moved=false;
  function show(n){c=(n+3)%3;cards.forEach(function(e,i){e.dataset.p=(i-c+3)%3;dots[i].className=i===c?'on':''})}
- function run(){clearInterval(timer);if(seen&&!held&&!calm)timer=setInterval(function(){show(c+1)},TURN)}
+ function run(){clearInterval(timer);if(seen&&!held&&!calm)timer=setInterval(function(){if(!window.still)show(c+1)},TURN)}
  fan.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;moved=false});
  fan.addEventListener('pointerup',function(e){var d=e.clientX-sx;if(Math.abs(d)>35&&Math.abs(d)>Math.abs(e.clientY-sy)){moved=true;held=true;run();show(c+(d>0?1:-1))}});
  fan.addEventListener('dragstart',function(e){e.preventDefault()});
@@ -518,33 +541,37 @@ if(document.readyState==='complete')lazyPosters();else addEventListener('load',l
   if(ax<12&&ay<12){v.paused?play():v.pause()}else if(Math.max(ax,ay)>45){load(i+((ay>ax?dy<0:dx>0)?1:-1))}});
  addEventListener('keydown',function(e){if(!open)return;if(e.key==='Escape')back();else if(e.target!==rg&&e.key==='ArrowLeft')load(i+1);else if(e.target!==rg&&e.key==='ArrowRight')load(i-1);else if(e.key===' '&&!e.target.closest('button,a,input')){e.preventDefault();v.paused?play():v.pause()}});
 })();
-/* התהליך: השלבים מתחלפים לבד, הנמלה מראה כמה זמן נשאר, ונגיעה עוצרת. STAY = כמה זמן נשארים בשלב */
+/* התהליך: כפתור אחד גדול מעביר לשלב הבא. אפשר גם להחליק, או ללחוץ על התחנות */
 (function(){
- var STAY=5500,F=document.getElementById('flow'),nav=document.getElementById('nav'),tr=document.getElementById('track'),ln=nav.querySelector('.line'),
- B=[].slice.call(nav.querySelectorAll('button')),S=[].slice.call(tr.children),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,
- cur=-1,auto=!calm,seen=false,timer=0,lock=0;
- function walk(p,ms){ln.style.setProperty('--t',ms+'ms');ln.style.setProperty('--p',p/(S.length-1))}
+ var F=document.getElementById('flow'),nav=document.getElementById('nav'),tr=document.getElementById('track'),ln=nav.querySelector('.line'),G=document.getElementById('go'),
+ nx=G.querySelector('.next'),bk=G.querySelector('.back'),wa=G.querySelector('.btn'),
+ B=[].slice.call(nav.querySelectorAll('button')),S=[].slice.call(tr.children),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cur=-1,seen=false,lock=0;
  function film(){S.forEach(function(s,k){var v=s.querySelector('video');if(k===cur&&seen&&!calm){var q=v.play();if(q)q.catch(function(){})}else v.pause()})}
- function next(){clearTimeout(timer);if(auto&&seen&&cur<S.length-1){walk(cur+1,STAY);timer=setTimeout(function(){go(cur+1)},STAY)}else walk(Math.max(0,cur),400)}
  function show(i){if(i===cur)return;cur=i;S.forEach(function(s,k){s.classList.toggle('on',k===i)});
-  B.forEach(function(b,k){b.className=k===i?'now':k<i?'was':'';if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});film();next()}
+  B.forEach(function(b,k){b.className=k===i?'now':k<i?'was':'';if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  ln.style.setProperty('--p',i/(S.length-1));
+  var end=i===S.length-1;nx.hidden=end;wa.hidden=!end;bk.hidden=!i;
+  if(!end){nx.querySelector('small').textContent='שלב '+(i+1)+' מתוך '+S.length+'. הבא:';nx.querySelector('b').textContent=B[i+1].textContent}
+  film()}
  function go(i){lock=Date.now()+700;tr.scrollBy({left:S[i].getBoundingClientRect().left-tr.getBoundingClientRect().left,behavior:calm?'auto':'smooth'});show(i)}
- function stop(){if(auto){auto=false;next()}}
- B.forEach(function(b,i){b.addEventListener('click',function(){stop();go(i)})});
- tr.addEventListener('pointerdown',function(){lock=0;stop()});tr.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){lock=0;stop()}},{passive:true});
- nav.addEventListener('keydown',function(e){var d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0,i=cur+d;if(d&&S[i]){e.preventDefault();stop();go(i);B[i].focus()}});
+ B.forEach(function(b,i){b.addEventListener('click',function(){G.classList.remove('hint');go(i)})});
+ nx.addEventListener('click',function(){G.classList.remove('hint');go(cur+1);if(nx.hidden)wa.focus({preventScroll:true})});
+ bk.addEventListener('click',function(){go(cur-1);if(bk.hidden)nx.focus({preventScroll:true})});
+ tr.addEventListener('pointerdown',function(){lock=0});
+ nav.addEventListener('keydown',function(e){var d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0,i=cur+d;if(d&&S[i]){e.preventDefault();go(i);B[i].focus()}});
  tr.addEventListener('scroll',function(){if(Date.now()<lock)return;show(Math.max(0,Math.min(S.length-1,Math.round(Math.abs(tr.scrollLeft)/tr.clientWidth))))},{passive:true});
- new IntersectionObserver(function(a){seen=a[a.length-1].isIntersecting;if(seen&&cur<0)show(0);else{film();next()}},{threshold:.35}).observe(tr);
+ show(0);S[0].classList.remove('on');
+ new IntersectionObserver(function(a){seen=a[a.length-1].isIntersecting;if(seen&&!S[cur].classList.contains('on')){S[cur].classList.add('on');G.classList.add('hint')}film()},{threshold:.35}).observe(tr);
 })();
 /* הסיום: הבחירות כותבות את ההודעה. בלי בחירה יוצאת הודעה כללית */
 (function(){
  var f=document.getElementById('ask'),m=document.getElementById('msg'),a=document.getElementById('send');
- function write(){var n=f.elements.n.value,h=f.elements.h.value,
+ function write(){var g=function(k){var x=f.querySelector('[name='+k+']:checked');return x?x.value:''},n=g('n'),h=g('h'),
   t='היי אסף, הגעתי מהאתר'+(n||h?'. '+[n,h].filter(Boolean).join(' '):' ואשמח לשמוע על סרטון לעסק שלי.');
   m.textContent=t;a.href=waLink(t)}
  f.addEventListener('change',write);write();
  // הכפתור הצף נעלם רק כשהוא עומד על כפתור אחר, על הבחירות או על ההודעה
- var b=document.getElementById('float'),L=[].slice.call(document.querySelectorAll('main .btn,.ask label,#msg')),q=false;
+ var b=document.getElementById('float'),L=[].slice.call(document.querySelectorAll('main .btn,.go button,.ask label,#msg')),q=false;
  function look(){q=false;var r={l:b.offsetLeft-6,r:b.offsetLeft+b.offsetWidth+6,t:b.offsetTop-6,b:b.offsetTop+b.offsetHeight+6};
   b.classList.toggle('off',L.some(function(e){var c=e.getBoundingClientRect();return c.width&&c.left<r.r&&c.right>r.l&&c.top<r.b&&c.bottom>r.t}))}
  function on(){if(!q){q=true;requestAnimationFrame(look)}}
