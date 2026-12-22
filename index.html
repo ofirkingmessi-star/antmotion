@@ -72,14 +72,46 @@ h1 span{display:block;color:var(--acc-t);white-space:nowrap}
 .intro span{display:block;color:var(--acc-t)}
 .pre .runner{display:block;position:fixed;left:0;top:0;z-index:21;width:95px;height:120px;margin:-60px 0 0 -47.5px;pointer-events:none;filter:brightness(1.3);visibility:hidden}
 .pre .logo img{visibility:hidden}
-/* הכאב */
-.pain{background:var(--paper);color:var(--bg);padding:var(--s6) var(--s3)}
-.pain .in{max-width:1120px;margin:auto}
-h2{text-wrap:balance;font-size:var(--h2);font-weight:900;line-height:1.06;letter-spacing:-.01em;margin-bottom:var(--s5)}
-.pain ul{list-style:none;padding:0;display:grid;gap:var(--s4)}
-.pain h3{font-size:24px;font-weight:900;line-height:1.15;margin-bottom:var(--s1)}
-.pain li p{color:var(--pmut)}
-@media (min-width:900px){.pain .in{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}h2{margin:0}.pain h3{font-size:30px}}
+/* למה סרטונים לא מביאים לקוחות: קיר אפור, ובכל גלילה סרטון אחד מקבל צבע */
+.why{background:var(--bg);padding:var(--s6) 0;border-top:1px solid #2a2735}
+.why h2,.why .t{padding:0 var(--s3)}
+h2{font-size:clamp(36px,10.2vw,68px);font-weight:900;line-height:1.04;letter-spacing:-.015em}
+h2 span{display:block;color:var(--acc-t)}
+.why ul{list-style:none;padding:0}
+.why li{margin-top:var(--s5)}
+.why .fv{position:relative;max-width:560px;aspect-ratio:4/5;overflow:hidden}
+.why video{width:100%;height:100%;object-fit:cover;display:block}
+.why .wall{display:none}
+.why .who{display:block;font-size:15px;color:var(--mut);margin-top:var(--s2)}
+.why h3{font-size:clamp(30px,8.4vw,56px);font-weight:900;line-height:1.05;letter-spacing:-.015em;margin:var(--s1) 0 var(--s2)}
+.why li p{color:var(--mut);max-width:24em}.why li p b{color:var(--ink)}
+/* עם JS: המסך ננעץ, והגלילה מחליפה שלב. --step הוא כמה גוללים לכל שלב */
+.live{--step:52vh;height:calc(100vh + 5*var(--step));padding:0}
+@supports (height:1svh){.live{--step:52svh;height:calc(100svh + 5*var(--step))}}
+.live .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.live .wall{display:block;position:absolute;inset:0;transition:opacity .5s}
+.live .wall::after{content:"";position:absolute;inset:0;background:radial-gradient(75% 30% at 50% 50%,#14121cf2 35%,#14121c99 75%,#14121c4d)}
+.live h2{position:absolute;inset:0;display:grid;place-content:center;text-align:center;transition:opacity .35s,transform .5s}
+.live li{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.live .fv{position:absolute;inset:0 0 auto;height:64vh;height:64svh;max-width:none;aspect-ratio:auto;clip-path:inset(var(--c) round 4px);transition:clip-path .6s cubic-bezier(.2,.8,.2,1)}
+.live .fv::after{content:"";position:absolute;inset:0 0 -1px;background:linear-gradient(#14121c00 58%,var(--bg) 99%)}
+.live .t{position:absolute;inset:auto 0 0;padding-bottom:var(--s4);text-align:center;transform:translateY(18px);transition:transform .5s}
+.live .t p{margin:auto;min-height:3.2em}.live .t{padding-bottom:var(--s3)}
+.live .wall{opacity:.1}.live[data-i="0"] .wall{opacity:1}
+.live:not([data-i="0"]) h2{opacity:0;transform:translateY(-24px)}
+.live li.on{opacity:1;visibility:visible;transition:opacity .2s}
+.live li.on .fv{clip-path:inset(0 0 0 0 round 0)}
+.live li.on .t{transform:none}
+@media (min-width:900px){
+.live .stage{--mh:min(84vh,700px,54vw);--mw:calc(var(--mh)*.8);--ml:max(40px,calc((100vw - 1120px)/2))}
+.live .wall,.live .fv{inset:auto;left:var(--ml);top:calc(50% - var(--mh)/2);width:var(--mw);height:var(--mh);border-radius:24px;overflow:hidden}
+.live li.on .fv{clip-path:inset(0 0 0 0 round 24px)}
+.live .fv::after{background:none}
+.live .wall::after{background:none}
+.live h2,.live .t{inset:0 var(--ml) 0 calc(var(--ml) + var(--mw) + 40px);padding:0;text-align:right;display:flex;flex-direction:column;justify-content:center}
+.live h2{align-items:flex-start}
+.live .t p{margin:0;min-height:0}
+}
 @media (prefers-reduced-motion:reduce){.res div{transition:none}}
 </style>
 </head>
@@ -94,11 +126,11 @@ h2{text-wrap:balance;font-size:var(--h2);font-weight:900;line-height:1.06;letter
   <!-- data-t: באיזו שנייה בסרטון הכיתוב מתחיל -->
   <div class="res" id="res" aria-hidden="true">
    <div data-t="0" class="on"><b>52,000</b><span>צפיות, ו-3 לקוחות<br>למאמן אגרוף</span></div>
-   <div data-t="3.03"><b>38,000</b><span>צפיות בעמוד, ו-3 לקוחות<br>למועדון פינג פונג</span></div>
-   <div data-t="6.03"><b>330,000</b><span>צפיות בסרטון<br>של אסף עצמו</span></div>
-   <div data-t="8.57"><b class="w">שושי, נדל״ן</b><span>בימוי, צילום ועריכה</span></div>
-   <div data-t="10.07"><b class="w">מתן דיטיילינג</b><span>בימוי, צילום ועריכה</span></div>
-   <div data-t="11.57"><b class="w">חנות יד שנייה</b><span>צילום ועריכה</span></div>
+   <div data-t="2.53"><b>38,000</b><span>צפיות בעמוד, ו-3 לקוחות<br>למועדון פינג פונג</span></div>
+   <div data-t="5.03"><b>330,000</b><span>צפיות בסרטון<br>של אסף עצמו</span></div>
+   <div data-t="7.57"><b class="w">שושי, נדל״ן</b><span>בימוי, צילום ועריכה</span></div>
+   <div data-t="9.07"><b class="w">מתן דיטיילינג</b><span>בימוי, צילום ועריכה</span></div>
+   <div data-t="10.57"><b class="w">חנות יד שנייה</b><span>צילום ועריכה</span></div>
   </div>
   <button class="pause" id="p" type="button" aria-label="עצירת הסרטון"><svg viewBox="0 0 18 18" aria-hidden="true"><path id="pi" d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button>
  </div>
@@ -109,13 +141,19 @@ h2{text-wrap:balance;font-size:var(--h2);font-weight:900;line-height:1.06;letter
   <p class="sr">סרטון למאמן אגרוף: 52,000 צפיות ו-3 לקוחות. עמוד של מועדון פינג פונג: 38,000 צפיות ו-3 לקוחות. סרטון של אסף עצמו: 330,000 צפיות.</p>
  </div>
 </section>
-<section class="pain">
- <div class="in">
-  <h2>למה סרטונים לא מביאים לקוחות</h2>
+<section class="why" id="why" data-i="0">
+ <div class="stage">
+  <div class="wall" aria-hidden="true"><video id="wall" muted loop playsinline preload="none" poster="img/wall.jpg" src="v/wall.mp4"></video></div>
+  <h2>למה סרטונים <span>לא מביאים לקוחות</span></h2>
   <ul>
-   <li><h3>לא יודעים מה להגיד</h3><p>תסריט מוכן, עוד לפני שמצלמים.</p></li>
-   <li><h3>קופאים מול המצלמה</h3><p>הדרכה של אסף, איך לעמוד ואיך לדבר.</p></li>
-   <li><h3>הסרטון נראה כמו כולם</h3><p>רעיון שמתאים לעסק שלכם, ועריכה שנותנת סיבה להישאר עד הסוף.</p></li>
+   <li style="--c:0% 33.5% 61% 33.5%"><div class="fv"><video muted loop playsinline preload="none" poster="img/f1.jpg" src="v/f1.mp4" aria-hidden="true"></video></div>
+    <div class="t"><h3>לא יודעים מה להגיד</h3><p><b>תסריט מוכן,</b> עוד לפני שמצלמים.</p><span class="who">בסרטון: שושי, נדל״ן</span></div></li>
+   <li style="--c:39% 67% 22% 0%"><div class="fv"><video muted loop playsinline preload="none" poster="img/f2.jpg" src="v/f2.mp4" aria-hidden="true"></video></div>
+    <div class="t"><h3>קופאים מול המצלמה</h3><p><b>הדרכה של אסף,</b> איך לעמוד ואיך לדבר.</p><span class="who">בסרטון: מועדון פינג פונג</span></div></li>
+   <li style="--c:78% 33.5% 0% 33.5%"><div class="fv"><video muted loop playsinline preload="none" poster="img/f3.jpg" src="v/f3.mp4" aria-hidden="true"></video></div>
+    <div class="t"><h3>הצילום נראה חובבני</h3><p><b>בימוי מלא של הצילום.</b> אסף מצלם בעצמו, או מדריך אתכם איך לצלם.</p><span class="who">בסרטון: מאמן אגרוף</span></div></li>
+   <li style="--c:39% 33.5% 22% 33.5%"><div class="fv"><video muted loop playsinline preload="none" poster="img/f4.jpg" src="v/f4.mp4" aria-hidden="true"></video></div>
+    <div class="t"><h3>הסרטון נראה כמו כולם</h3><p><b>עריכה שעוצרת את הגלילה,</b> ומחזיקה את הצופה עד הסוף.</p><span class="who">בסרטון: מתן דיטיילינג, והטיול של אסף</span></div></li>
   </ul>
  </div>
 </section>
@@ -164,6 +202,23 @@ h2{text-wrap:balance;font-size:var(--h2);font-weight:900;line-height:1.06;letter
  var f=document.fonts&&document.fonts.load?document.fonts.load('900 40px Heebo','א'):Promise.resolve(),go=false;
  function once(){if(!go){go=true;start()}}
  f.then(once,once);setTimeout(once,500);
+})();
+/* קיר הסרטונים: הגלילה קובעת את השלב (0 = הכותרת, 1 עד 4 = הכאבים). רק הסרטון שרואים מתנגן */
+(function(){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ var w=document.getElementById('why'),wall=document.getElementById('wall'),li=[].slice.call(w.querySelectorAll('li')),i=-1,near=false,tick=false;
+ w.classList.add('live');
+ function play(v){var q=v.play();if(q)q.catch(function(){})}
+ function set(n){if(n===i)return;i=n;w.dataset.i=n;
+  li.forEach(function(e,k){var on=k===n-1,v=e.querySelector('video');e.classList.toggle('on',on);if(on&&near){v.currentTime=0;play(v)}else v.pause()});
+  if(near&&n===0)play(wall);else wall.pause()}
+ function calc(){tick=false;var b=w.getBoundingClientRect(),h=innerHeight,was=near;
+  near=b.top<h*.9&&b.bottom>0;
+  if(near&&!was){li.forEach(function(e){e.querySelector('video').preload='auto'});i=-1}
+  if(!near&&was){i=-1;wall.pause();li.forEach(function(e){e.querySelector('video').pause()})}
+  if(near)set(Math.max(0,Math.min(4,Math.floor(-b.top/(b.height-h)*5))))}
+ function on(){if(!tick){tick=true;requestAnimationFrame(calc)}}
+ addEventListener('scroll',on,{passive:true});addEventListener('resize',on);calc();
 })();
 </script>
 </body>
