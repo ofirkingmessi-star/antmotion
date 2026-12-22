@@ -227,6 +227,41 @@ h2 span{display:block;color:var(--acc-t)}
 .flow .btn{display:grid;width:max-content;margin:var(--s4) auto 0}
 }
 @media (prefers-reduced-motion:reduce){.flow *,.flow *::before,.flow *::after{transition:none!important}}
+/* הסיום: אסף, כמה מילים שלו, ושתי שאלות שכותבות את ההודעה */
+.bye{position:relative;overflow:hidden;overflow:clip;background:radial-gradient(120% 60% at 50% 0,#5a2c66,#0000 75%),linear-gradient(#2a1735,#17131f 78%);padding:var(--s4) var(--s3) var(--s5)}
+.bye .pic{position:relative;width:min(100%,400px);margin:0 auto -34px}
+.bye .pic img{position:relative;display:block;width:100%;height:auto}
+.bye .pic svg{position:absolute;left:50%;top:0;width:min(200vw,1100px);height:100%;translate:-50% 0;fill:none;stroke:#e58ad9;stroke-width:1.6;opacity:.55;pointer-events:none;-webkit-mask:linear-gradient(90deg,#0000,#000 25% 75%,#0000);mask:linear-gradient(90deg,#0000,#000 25% 75%,#0000)}
+.bye .say{position:relative;z-index:1;max-width:560px;margin:auto}
+.bye h2{font-size:clamp(36px,10.4vw,64px)}
+.bye .word{margin-top:var(--s2);font-size:clamp(18px,4.9vw,21px);line-height:1.6;color:#e9e4f0}
+.todo{border:2px dashed #e58ad9;border-radius:14px;padding:var(--s2);color:#ffd9f6}
+.ask{border:0;padding:0;margin-top:var(--s4);min-width:0}
+.ask legend{padding:0;font-size:21px;font-weight:900;line-height:1.3;margin-bottom:12px}
+.ask div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ask label{position:relative;display:grid;place-items:center;min-height:54px;padding:8px 10px;border-radius:16px;background:#ffffff12;box-shadow:inset 0 0 0 1.5px #ffffff38;font-weight:700;font-size:17px;line-height:1.25;text-align:center;cursor:pointer;transition:background .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.ask input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ask label:has(:checked){background:var(--acc);box-shadow:inset 0 0 0 2px #ffd9f6}
+.ask label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.ask .w3{grid-template-columns:repeat(3,1fr)}
+.msg{margin-top:var(--s4)}
+.msg small{display:block;font-size:16px;color:var(--mut);margin-bottom:var(--s1)}
+.msg p{border-radius:18px 18px 18px 4px;background:var(--paper);color:var(--bg);padding:14px var(--s2);font-size:18px;line-height:1.5;min-height:82px}
+.bye .btn{margin-top:var(--s2)}
+.foot{background:#17131f;border-top:1px solid #ffffff1f;padding:var(--s3) var(--s3) calc(96px + env(safe-area-inset-bottom));text-align:center;font-size:16px;color:var(--mut)}
+.foot a{color:#fff;display:inline-block;padding:10px 6px}
+/* כפתור וואטסאפ צף: תמיד בפינה, ונעלם רק כשהוא מכסה כפתור אחר */
+.float{position:fixed;z-index:15;left:var(--s2);bottom:calc(var(--s2) + env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;height:56px;padding:0 20px 0 18px;border-radius:28px;background:var(--acc);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 0 0 2px #ffffff40,0 10px 28px #0009;transition:opacity .25s,transform .25s,visibility .25s}
+.float svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.float.off{opacity:0;visibility:hidden;transform:translateY(16px)}
+.pre .float{visibility:hidden}
+@media (min-width:900px){
+.bye{padding:var(--s5) max(var(--s4),calc((100vw - 1120px)/2)) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);background:radial-gradient(60% 80% at 24% 45%,#5a2c66,#0000 80%),linear-gradient(#2a1735,#17131f)}
+.bye .pic{order:2;width:100%;margin:0;align-self:end}
+.bye .say{margin:0;padding-bottom:var(--s5);width:100%}
+.bye .btn{display:grid;width:100%}
+.foot{padding-bottom:var(--s3)}
+}
 </style>
 </head>
 <body>
@@ -299,7 +334,23 @@ h2 span{display:block;color:var(--acc-t)}
  </div>
  <a class="btn wa" href="https://wa.me/972524713434">שלחו לי הודעה</a>
 </section>
+<section class="bye" id="bye">
+ <div class="pic"><svg viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C250 60 380 330 500 330S780 40 1000 150M0 300C220 380 380 300 500 330S800 420 1000 260M0 210C200 200 400 400 500 330S820 190 1000 60"/></svg><img src="img/asaf-l.webp" alt="אסף נזרי" width="1000" height="969" loading="lazy"></div>
+ <div class="say">
+  <h2>היי, אני אסף</h2>
+  <!-- TODO: להחליף במילים של אסף, ולמחוק את המחלקה todo -->
+  <p class="word todo">כאן ייכנסו 2–3 משפטים של אסף, מהלב.</p>
+  <form id="ask">
+   <fieldset class="ask"><legend>כמה סרטונים אתם צריכים?</legend><div class="w3"><label><input type="radio" name="n" value="אשמח לסרטון אחד לעסק שלי.">סרטון אחד</label><label><input type="radio" name="n" value="אשמח לכמה סרטונים לעסק שלי.">כמה סרטונים</label><label><input type="radio" name="n" value="אשמח להתייעץ כמה סרטונים צריך לעסק שלי.">עוד לא יודעים</label></div></fieldset>
+   <fieldset class="ask"><legend>מה הכי קשה לכם?</legend><div><label><input type="radio" name="h" value="הכי קשה לי לדעת מה להגיד.">לדעת מה להגיד</label><label><input type="radio" name="h" value="הכי קשה לי לדבר מול המצלמה.">לדבר מול המצלמה</label><label><input type="radio" name="h" value="הכי קשה לי לצלם מקצועי.">לצלם מקצועי</label><label><input type="radio" name="h" value="הכי קשה לי לבלוט מול אחרים.">לבלוט מול אחרים</label></div></fieldset>
+  </form>
+  <div class="msg"><small>ההודעה שלכם כבר כתובה:</small><p id="msg" aria-live="polite">היי אסף, הגעתי מהאתר ואשמח לשמוע על סרטון לעסק שלי.</p></div>
+  <a class="btn" id="send" href="https://wa.me/972524713434" target="_blank" rel="noopener">שלחו לי בוואטסאפ</a>
+ </div>
+</section>
 </main>
+<footer class="foot">אסף נזרי, antmotion<br><a href="https://www.instagram.com/antmotion.il/" target="_blank" rel="noopener">העבודות שלי באינסטגרם</a></footer>
+<a class="float wa" id="float" href="https://wa.me/972524713434"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 19z"/></svg>וואטסאפ</a>
 <div class="pl" id="pl" role="dialog" aria-modal="true" aria-label="צפייה בסרטון" hidden>
  <div class="scr"><button class="x" type="button" aria-label="סגירה"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg></button><span class="n"></span>
   <video playsinline preload="auto"></video><span class="big" hidden><svg viewBox="0 0 20 20"><path d="M6 3l11 7-11 7z"/></svg></span></div>
@@ -484,6 +535,20 @@ if(document.readyState==='complete')lazyPosters();else addEventListener('load',l
  nav.addEventListener('keydown',function(e){var d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0,i=cur+d;if(d&&S[i]){e.preventDefault();stop();go(i);B[i].focus()}});
  tr.addEventListener('scroll',function(){if(Date.now()<lock)return;show(Math.max(0,Math.min(S.length-1,Math.round(Math.abs(tr.scrollLeft)/tr.clientWidth))))},{passive:true});
  new IntersectionObserver(function(a){seen=a[a.length-1].isIntersecting;if(seen&&cur<0)show(0);else{film();next()}},{threshold:.35}).observe(tr);
+})();
+/* הסיום: הבחירות כותבות את ההודעה. בלי בחירה יוצאת הודעה כללית */
+(function(){
+ var f=document.getElementById('ask'),m=document.getElementById('msg'),a=document.getElementById('send');
+ function write(){var n=f.elements.n.value,h=f.elements.h.value,
+  t='היי אסף, הגעתי מהאתר'+(n||h?'. '+[n,h].filter(Boolean).join(' '):' ואשמח לשמוע על סרטון לעסק שלי.');
+  m.textContent=t;a.href=waLink(t)}
+ f.addEventListener('change',write);write();
+ // הכפתור הצף נעלם רק כשהוא עומד על כפתור אחר, על הבחירות או על ההודעה
+ var b=document.getElementById('float'),L=[].slice.call(document.querySelectorAll('main .btn,.ask label,#msg')),q=false;
+ function look(){q=false;var r={l:b.offsetLeft-6,r:b.offsetLeft+b.offsetWidth+6,t:b.offsetTop-6,b:b.offsetTop+b.offsetHeight+6};
+  b.classList.toggle('off',L.some(function(e){var c=e.getBoundingClientRect();return c.width&&c.left<r.r&&c.right>r.l&&c.top<r.b&&c.bottom>r.t}))}
+ function on(){if(!q){q=true;requestAnimationFrame(look)}}
+ addEventListener('scroll',on,{passive:true});addEventListener('resize',on);addEventListener('load',on);look();
 })();
 </script>
 </body>
