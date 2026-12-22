@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>אסף נזרי | סרטונים שמביאים צפיות ולקוחות</title>
+<meta property="og:title" content="אסף נזרי | סרטונים שמביאים צפיות ולקוחות">
+<meta property="og:description" content="בימוי מלא לעסקים קטנים, מהרעיון והתסריט ועד העריכה.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ofirkingmessi-star.github.io/antmotion/">
+<meta property="og:image" content="https://ofirkingmessi-star.github.io/antmotion/og.jpg">
+<script>
+/* הפתיחה המוקדמת: פעם אחת לכל מבקר. כדי לראות אותה שוב, מוסיפים ?intro=1 לכתובת */
+try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&(/[?&]intro=1/.test(location.search)||!localStorage.getItem('am_intro')))document.documentElement.className='pre'}catch(e){}
+</script>
+<meta name="description" content="סרטונים לעסקים קטנים, מהרעיון והתסריט ועד העריכה, גם אם אף פעם לא עמדתם מול מצלמה.">
+<link rel="preload" href="fonts/hebrew-900.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Heebo;font-weight:400;font-display:swap;src:url(fonts/hebrew-400.woff2);unicode-range:U+0590-05FF,U+200C-2010,U+20AA}
+@font-face{font-family:Heebo;font-weight:400;font-display:swap;src:url(fonts/latin-400.woff2);unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D}
+@font-face{font-family:Heebo;font-weight:700;font-display:swap;src:url(fonts/hebrew-700.woff2);unicode-range:U+0590-05FF,U+200C-2010,U+20AA}
+@font-face{font-family:Heebo;font-weight:700;font-display:swap;src:url(fonts/latin-700.woff2);unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D}
+@font-face{font-family:Heebo;font-weight:900;font-display:swap;src:url(fonts/hebrew-900.woff2);unicode-range:U+0590-05FF,U+200C-2010,U+20AA}
+@font-face{font-family:Heebo;font-weight:900;font-display:swap;src:url(fonts/latin-900.woff2);unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D}
+
+:root{--bg:#14121c;--ink:#fff;--mut:#cfccd8;--acc:#a8329a;--acc-t:#e58ad9;--s1:8px;--s2:16px;--s3:24px;--s4:40px;
+--h2:clamp(30px,8vw,52px);--s5:64px;--s6:96px;--paper:#f4efe7;--pmut:#5b5862;--h1:clamp(42px,10.7vw,76px);--tx:clamp(17px,4.6vw,19px)}
+*{box-sizing:border-box;margin:0}
+body{font:400 var(--tx)/1.6 Heebo,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+/* הפתיחה */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.media{position:absolute;inset:0 0 auto;height:63vh;height:63svh}
+.media video{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.media::after{content:"";position:absolute;inset:0 0 -1px;pointer-events:none;
+background:linear-gradient(#14121c00 52%,#14121cb0 78%,var(--bg) 99%),radial-gradient(290px 230px at 90% 18%,#0b1222c4,#0b122200)}
+.logo{position:absolute;z-index:2;top:18px;right:var(--s3);display:flex;align-items:center;gap:var(--s1);font-weight:700;font-size:17px;direction:ltr}
+.logo img{width:30px;height:36px;object-fit:contain}
+/* התוצאה שמתחלפת עם הסרטון */
+.res{position:absolute;z-index:2;top:70px;right:var(--s3);text-shadow:0 1px 10px #0b1222cc}
+.res div{position:absolute;top:0;right:0;width:max-content;opacity:0;transition:opacity .2s}
+.res .on{opacity:1}
+.res b{display:block;font-weight:900;font-size:42px;line-height:1;letter-spacing:-.02em}
+.res b.w{font-size:26px}
+.res span{display:block;font-weight:700;font-size:17px;line-height:1.35;margin-top:4px}
+.pause{position:absolute;z-index:3;top:12px;left:12px;width:48px;height:48px;border:0;border-radius:50%;background:#14121c66;color:#fff;display:grid;place-items:center;cursor:pointer}
+.pause svg{width:18px;height:18px;fill:currentColor}
+.txt{position:relative;z-index:2;padding:0 var(--s3) max(var(--s3),env(safe-area-inset-bottom));text-align:center}
+h1{font-size:var(--h1);font-weight:900;line-height:1.02;letter-spacing:-.015em}
+h1 span{display:block;color:var(--acc-t);white-space:nowrap}
+.sub{color:var(--mut);max-width:24em;margin:var(--s2) auto var(--s3)}
+.sub b{color:var(--ink)}
+.btn{display:grid;place-items:center;height:60px;border-radius:30px;background:var(--acc);color:#fff;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 8px 24px #0006}
+.btn:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:389px){:root{--h1:39px}}
+@media (min-width:900px){
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;justify-content:stretch;gap:var(--s4);padding:0 max(var(--s4),calc((100vw - 1120px)/2))}
+.media{position:relative;inset:auto;order:2;height:min(84vh,700px);aspect-ratio:4/5;border-radius:24px;overflow:hidden}
+.media::after{background:radial-gradient(320px 240px at 92% 14%,#0b1222c4,#0b122200)}
+.res{top:28px}
+.txt{text-align:right;padding:0}.sub{margin:var(--s3) 0 var(--s4)}
+.btn{display:inline-grid;padding:0 var(--s4)}
+.logo{top:28px;right:max(var(--s4),calc((100vw - 1120px)/2))}
+}
+/* הפתיחה המוקדמת: משפט הכאב, והנמלה שמוחקת אותו */
+.intro,.runner{display:none}
+.pre .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:20;background:var(--bg)}
+.intro p{width:100%;text-align:center;font-size:clamp(40px,11vw,84px);font-weight:900;line-height:1.1;letter-spacing:-.015em}
+.intro span{display:block;color:var(--acc-t)}
+.pre .runner{display:block;position:fixed;left:0;top:0;z-index:21;width:95px;height:120px;margin:-60px 0 0 -47.5px;pointer-events:none;filter:brightness(1.3);visibility:hidden}
+.pre .logo img{visibility:hidden}
+/* הכאב */
+.pain{background:var(--paper);color:var(--bg);padding:var(--s6) var(--s3)}
+.pain .in{max-width:1120px;margin:auto}
+h2{text-wrap:balance;font-size:var(--h2);font-weight:900;line-height:1.06;letter-spacing:-.01em;margin-bottom:var(--s5)}
+.pain ul{list-style:none;padding:0;display:grid;gap:var(--s4)}
+.pain h3{font-size:24px;font-weight:900;line-height:1.15;margin-bottom:var(--s1)}
+.pain li p{color:var(--pmut)}
+@media (min-width:900px){.pain .in{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}h2{margin:0}.pain h3{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.res div{transition:none}}
+</style>
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true"><p id="ip">העליתם סרטון.<span>אף אחד לא פנה.</span></p></div>
+<img class="runner" id="runner" src="img/ant.png" alt="">
+<main>
+<section class="hero">
+ <div class="logo"><img src="img/ant.png" alt="">antmotion</div>
+ <div class="media">
+  <video id="v" muted loop playsinline autoplay preload="auto" poster="img/poster.jpg" src="v/hero.mp4" aria-label="קטעים מהסרטונים של אסף"></video>
+  <!-- data-t: באיזו שנייה בסרטון הכיתוב מתחיל -->
+  <div class="res" id="res" aria-hidden="true">
+   <div data-t="0" class="on"><b>52,000</b><span>צפיות, ו-3 לקוחות<br>למאמן אגרוף</span></div>
+   <div data-t="3.03"><b>38,000</b><span>צפיות בעמוד, ו-3 לקוחות<br>למועדון פינג פונג</span></div>
+   <div data-t="6.03"><b>330,000</b><span>צפיות בסרטון<br>של אסף עצמו</span></div>
+   <div data-t="8.57"><b class="w">שושי, נדל״ן</b><span>בימוי, צילום ועריכה</span></div>
+   <div data-t="10.07"><b class="w">מתן דיטיילינג</b><span>בימוי, צילום ועריכה</span></div>
+   <div data-t="11.57"><b class="w">חנות יד שנייה</b><span>צילום ועריכה</span></div>
+  </div>
+  <button class="pause" id="p" type="button" aria-label="עצירת הסרטון"><svg viewBox="0 0 18 18" aria-hidden="true"><path id="pi" d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button>
+ </div>
+ <div class="txt">
+  <h1>סרטונים שמביאים <span>צפיות ולקוחות</span></h1>
+  <p class="sub"><b>בימוי מלא,</b> מהרעיון והתסריט ועד העריכה. גם אם אף פעם לא עמדתם מול מצלמה.</p>
+  <a class="btn" id="cta" href="https://wa.me/972524713434">שלחו לאסף הודעה</a>
+  <p class="sr">סרטון למאמן אגרוף: 52,000 צפיות ו-3 לקוחות. עמוד של מועדון פינג פונג: 38,000 צפיות ו-3 לקוחות. סרטון של אסף עצמו: 330,000 צפיות.</p>
+ </div>
+</section>
+<section class="pain">
+ <div class="in">
+  <h2>למה סרטונים לא מביאים לקוחות</h2>
+  <ul>
+   <li><h3>לא יודעים מה להגיד</h3><p>תסריט מוכן, עוד לפני שמצלמים.</p></li>
+   <li><h3>קופאים מול המצלמה</h3><p>הדרכה של אסף, איך לעמוד ואיך לדבר.</p></li>
+   <li><h3>הסרטון נראה כמו כולם</h3><p>רעיון שמתאים לעסק שלכם, ועריכה שנותנת סיבה להישאר עד הסוף.</p></li>
+  </ul>
+ </div>
+</section>
+</main>
+<script>
+(function(){
+ // מספר הוואטסאפ של אסף, בפורמט 9725XXXXXXXX. אם מוחקים אותו, הכפתור פותח הודעה באינסטגרם.
+ var WA='972524713434';
+ if(WA)document.getElementById('cta').href='https://wa.me/'+WA+'?text='+encodeURIComponent('היי אסף, הגעתי מהאתר ואשמח לשמוע על סרטון לעסק שלי');
+ var v=document.getElementById('v'),L=[].slice.call(document.querySelectorAll('#res div')),cur=0,
+ p=document.getElementById('p'),pi=document.getElementById('pi');
+ function upd(){var n=0;L.forEach(function(e,i){if(v.currentTime>=+e.dataset.t-.02)n=i});
+  if(n!==cur){L[cur].classList.remove('on');L[n].classList.add('on');cur=n}}
+ function loop(){upd();if(!v.paused)requestAnimationFrame(loop)}
+ function icon(){pi.setAttribute('d',v.paused?'M4 2l12 7-12 7z':'M3 2h4v14H3zM11 2h4v14h-4z');p.setAttribute('aria-label',v.paused?'הפעלת הסרטון':'עצירת הסרטון')}
+ v.addEventListener('play',function(){icon();loop()});v.addEventListener('pause',icon);v.addEventListener('seeked',upd);
+ p.addEventListener('click',function(){v.paused?v.play():v.pause()});
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+ else{var q=v.play();if(q)q.catch(icon)}
+ icon();if(!v.paused)loop();
+})();
+/* הפתיחה המוקדמת. הזמנים באלפיות שנייה: קריאה, חצייה, טיסה ללוגו */
+(function(){
+ var H=document.documentElement;if(H.className!=='pre')return;
+ var READ=950,CROSS=550,FLY=500,box=document.getElementById('intro'),t=document.getElementById('ip'),a=document.getElementById('runner'),
+ v=document.getElementById('v'),logo=document.querySelector('.logo img'),t0=0,done=false,opened=false;
+ function end(){if(done)return;done=true;H.className='';try{localStorage.setItem('am_intro','1')}catch(e){}if(!opened)restart()}
+ function restart(){opened=true;try{v.currentTime=0}catch(e){}}
+ function frame(now){
+  if(done)return;if(!t0)t0=now;
+  var e=now-t0,W=H.clientWidth,h=innerHeight,cy=h/2,x,y,r,s=1,k;
+  if(e>READ+CROSS+FLY){end();return}
+  if(e>READ){
+   a.style.visibility='visible';
+   if(e<READ+CROSS){k=(e-READ)/CROSS;x=-70+(W-60+70)*k;y=cy;r=90+Math.sin(e/28)*5;
+    t.style.clipPath='inset(-20px 0 -20px '+Math.max(0,x+60*k)+'px)'}
+   else{if(!opened)restart();t.style.clipPath='inset(0 0 0 100%)';
+    k=(e-READ-CROSS)/FLY;k=k*k*(3-2*k);
+    var b=logo.getBoundingClientRect(),lx=b.left+b.width/2,ly=b.top+b.height/2,sx=W-60,cx=W-10,qy=ly+(cy-ly)*.35;
+    x=(1-k)*(1-k)*sx+2*k*(1-k)*cx+k*k*lx;y=(1-k)*(1-k)*cy+2*k*(1-k)*qy+k*k*ly;
+    r=90*(1-Math.min(1,k*1.6))-35*Math.sin(Math.PI*k)*k;s=1+(b.height/120-1)*k;box.style.opacity=1-Math.min(1,k*1.5)}
+   a.style.transform='translate('+x+'px,'+y+'px) rotate('+r+'deg) scale('+s+')'}
+  requestAnimationFrame(frame)}
+ function start(){requestAnimationFrame(frame);setTimeout(end,READ+CROSS+FLY+1500)}
+ box.addEventListener('click',end);addEventListener('wheel',end,{once:true,passive:true});addEventListener('touchmove',end,{once:true,passive:true});addEventListener('keydown',end,{once:true});
+ var f=document.fonts&&document.fonts.load?document.fonts.load('900 40px Heebo','א'):Promise.resolve(),go=false;
+ function once(){if(!go){go=true;start()}}
+ f.then(once,once);setTimeout(once,500);
+})();
+</script>
+</body>
+</html>
