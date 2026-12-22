@@ -83,7 +83,7 @@ h1 span{display:block;color:var(--acc-t);white-space:nowrap}
 .proof h2,.proof .hint{padding:0 var(--s3);text-align:center}
 .proof h2{font-size:clamp(25px,7.2vw,60px)}
 .proof h2 span{color:var(--acc)}
-.hint{color:var(--pmut);margin:var(--s3) 0 var(--s2)}
+.hint{text-wrap:balance;color:var(--pmut);margin:var(--s3) 0 var(--s2)}
 .fan{--cw:min(64vw,270px);position:relative;height:calc(var(--cw)*16/9);touch-action:pan-y}
 .card{position:absolute;top:0;left:50%;width:var(--cw);margin-left:calc(var(--cw)/-2);aspect-ratio:9/16;border-radius:20px;overflow:hidden;color:#fff;background:var(--bg);text-decoration:none;box-shadow:0 18px 40px #14121c40;transition:transform .6s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
 .card video,.mini video{width:100%;height:100%;object-fit:cover;display:block}
@@ -164,46 +164,65 @@ h1 span{display:block;color:var(--acc-t);white-space:nowrap}
 .proof .btn{display:grid;width:max-content;margin:var(--s5) auto 0}
 }
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
-/* למה סרטונים לא מביאים לקוחות: קיר אפור, ובכל גלילה סרטון אחד מקבל צבע */
-.why{background:var(--bg);padding:var(--s6) 0;border-top:1px solid #2a2735}
-.why h2,.why .t{padding:0 var(--s3)}
 h2{font-size:clamp(36px,10.2vw,68px);font-weight:900;line-height:1.04;letter-spacing:-.015em}
 h2 span{display:block;color:var(--acc-t)}
-.why h2{font-size:clamp(32px,9vw,60px)}.why h2 small{display:block;font-size:max(19px,.5em);font-weight:700;line-height:1.3;letter-spacing:0;margin-top:var(--s2)}
-.why ul{list-style:none;padding:0}
-.why li{margin-top:var(--s5)}
-.why .fv{position:relative;max-width:560px;aspect-ratio:4/5;overflow:hidden}
-.why video{width:100%;height:100%;object-fit:cover;display:block}
-.why .wall{display:none}
-.why .who{display:block;font-size:15px;color:var(--mut);margin-top:var(--s2)}
-.why h3{font-size:clamp(30px,8.4vw,56px);font-weight:900;line-height:1.05;letter-spacing:-.015em;margin:var(--s1) 0 var(--s2)}
-.why li p{color:var(--mut);max-width:24em}.why li p b{color:var(--ink)}
-/* עם JS: המסך ננעץ, והגלילה מחליפה שלב. --step הוא כמה גוללים לכל שלב */
-.live{--step:52vh;height:calc(100vh + 5*var(--step));padding:0}
-@supports (height:1svh){.live{--step:52svh;height:calc(100svh + 5*var(--step))}}
-.live .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.live .wall{display:block;position:absolute;inset:0;transition:opacity .5s}
-.live .wall::after{content:"";position:absolute;inset:0;background:radial-gradient(75% 30% at 50% 50%,#14121cf2 35%,#14121c99 75%,#14121c4d)}
-.live h2{position:absolute;inset:0;display:grid;place-content:center;text-align:center;transition:opacity .35s,transform .5s}
-.live li{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
-.live .fv{position:absolute;inset:0 0 auto;height:64vh;height:64svh;max-width:none;aspect-ratio:auto;clip-path:inset(var(--c) round 4px);transition:clip-path .6s cubic-bezier(.2,.8,.2,1)}
-.live .fv::after{content:"";position:absolute;inset:0 0 -1px;background:linear-gradient(#14121c00 58%,var(--bg) 99%)}
-.live .t{position:absolute;inset:auto 0 0;padding-bottom:var(--s4);text-align:center;transform:translateY(18px);transition:transform .5s}
-.live .t p{margin:auto;min-height:3.2em}.live .t{padding-bottom:var(--s3)}
-.live .wall{opacity:.1}.live[data-i="0"] .wall{opacity:1}
-.live:not([data-i="0"]) h2{opacity:0;transform:translateY(-24px)}
-.live li.on{opacity:1;visibility:visible;transition:opacity .2s}
-.live li.on .fv{clip-path:inset(0 0 0 0 round 0)}
-.live li.on .t{transform:none}
+/* התהליך: חוט אחד, מצומת סבוך ועד הסרטון המוכן. החוט מוחק כל בעיה ועובר לשלב שפותר אותה */
+.flow{position:relative;background:var(--bg);padding:var(--s6) var(--s3);overflow:hidden;overflow:clip;isolation:isolate}
+.flow h2{font-size:clamp(32px,9.4vw,64px);text-align:center}
+.flow h2 small{display:block;font-size:max(20px,.5em);font-weight:700;line-height:1.3;letter-spacing:0;margin-top:var(--s2);text-wrap:balance}
+.flow .knot{height:150px}
+.flow svg.th{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;overflow:visible}
+.th path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.th .b{stroke:#4a4458;stroke-width:2;stroke-dasharray:2 9}
+.th .g{stroke:#4c1e4c;stroke-width:12}
+.th .l{stroke:url(#thg);stroke-width:4}
+.flow .bug{position:absolute;left:0;top:0;z-index:-1;width:38px;height:48px;margin:-24px 0 0 -19px;pointer-events:none;filter:brightness(1.35);will-change:transform}
+.flow .s{margin-bottom:var(--s5)}
+.pb h3{font-size:clamp(29px,8.7vw,48px);font-weight:900;line-height:1.1;letter-spacing:-.015em;white-space:nowrap}
+.pb h3 span{position:relative;transition:color .5s}
+.pb p{color:var(--mut);margin-top:var(--s1);max-width:22em;text-wrap:pretty;text-wrap:balance}
+.pb.done h3 span{color:#a49eb4}
+.nd{display:inline-grid;place-items:center;height:52px;padding:0 22px;border-radius:26px;background:var(--bg);box-shadow:inset 0 0 0 2px #5b5470;font-size:21px;font-weight:900;white-space:nowrap;transition:background .35s,box-shadow .35s}
+.nd.lit{background:var(--acc);box-shadow:0 0 0 6px #a8329a40}
+.s .in{display:grid;grid-template-columns:minmax(0,1fr) min(38vw,190px);gap:var(--s3) 12px;margin-top:var(--s3)}
+.s .nd{grid-column:1/-1;justify-self:start}
+.s ol{list-style:none;padding:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:var(--s2)}
+.s li{position:relative;padding-right:36px;font-weight:700;font-size:18px;line-height:1.3;text-wrap:balance}
+.s li::before{content:"";position:absolute;right:15px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px #5b5470;transition:background .3s,box-shadow .3s}
+.s li.lit::before{background:#ffd9f6;box-shadow:0 0 0 5px #a8329a80}
+.flow .v{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#2a2735}
+.flow .v video{width:100%;height:100%;object-fit:cover;display:block}
+.flow.on .v video{filter:grayscale(1) brightness(.6);transition:filter .7s}
+.flow.on .v.lit video{filter:none}
+/* הצילום: החוט מתפצל לשתי דרכים, ומתחבר בחזרה */
+.fork .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) 12px}
+.fork .nd{justify-self:center}
+.op{border-radius:18px;padding:var(--s2);background:#1f1c2b;box-shadow:inset 0 0 0 2px #4a4458;font-weight:700;font-size:19px;line-height:1.3;text-align:center;display:grid;place-items:center;min-height:92px;transition:box-shadow .35s}
+.op.lit{box-shadow:inset 0 0 0 2px var(--acc-t)}
+.fork .v{grid-column:1/-1;aspect-ratio:3/2}
+.end{display:grid;justify-items:center;text-align:center}
+.end .fr{position:relative;aspect-ratio:9/16;width:min(62vw,290px,34vh);min-width:200px;margin:var(--s4) 0;border-radius:22px}
+.end .v{color:#fff;text-decoration:none;position:absolute;inset:7px;aspect-ratio:auto;border-radius:16px}
+.end .v p{position:absolute;inset:auto 0 0;padding:70px var(--s2) var(--s2);text-align:right;background:linear-gradient(#0b0a1000,#0b0a10e6 60%);font-weight:700;font-size:18px;line-height:1.3}
+.end .v b{display:block;font-size:52px;font-weight:900;line-height:1;letter-spacing:-.03em}
+.end h3{font-size:clamp(34px,10vw,60px);font-weight:900;line-height:1.04;letter-spacing:-.015em}
+.end h3 span{display:block;color:var(--acc-t)}
+.end .tx p{color:var(--mut);margin:var(--s2) auto var(--s3);max-width:22em}
+.end .tx{width:100%}
 @media (min-width:900px){
-.live .stage{--mh:min(84vh,700px,54vw);--mw:calc(var(--mh)*.8);--ml:max(40px,calc((100vw - 1120px)/2))}
-.live .wall,.live .fv{inset:auto;left:var(--ml);top:calc(50% - var(--mh)/2);width:var(--mw);height:var(--mh);border-radius:24px;overflow:hidden}
-.live li.on .fv{clip-path:inset(0 0 0 0 round 24px)}
-.live .fv::after{background:none}
-.live .wall::after{background:none}
-.live h2,.live .t{inset:0 var(--ml) 0 calc(var(--ml) + var(--mw) + 40px);padding:0;text-align:right;display:flex;flex-direction:column;justify-content:center}
-.live h2{align-items:flex-start}
-.live .t p{margin:0;min-height:0}
+.flow{padding:var(--s6) max(var(--s5),calc((100vw - 1120px)/2))}
+.flow .knot{height:190px}
+.flow .bug{width:52px;height:66px;margin:-33px 0 0 -26px}
+.flow .s .in{margin:0}.flow .s{display:grid;grid-template-columns:42% minmax(0,1fr);gap:0 var(--s5);margin-bottom:var(--s6)}
+.pb h3{font-size:clamp(34px,3.75vw,45px);line-height:52px}
+.s .in{margin:0;grid-template-columns:minmax(0,1fr) 250px;grid-template-rows:auto 1fr;gap:var(--s3)}
+.s .nd{grid-column:1}.s .v{grid-area:1/2/3/3}
+.s li,.op{font-size:20px}.pb p{font-size:20px}.op{text-wrap:balance}
+.fork .in{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+.fork .nd{grid-column:1/-1}.fork .v{grid-area:auto/1/auto/-1;aspect-ratio:16/9}
+.end{grid-template-columns:42% minmax(0,1fr);gap:0 var(--s5);text-align:right}
+.end .nd{grid-area:1/2}.end .fr{grid-area:2/2;width:290px;margin:var(--s5) 0 var(--s4)}.end .tx{grid-area:2/1;align-self:center}
+.end .tx p{margin:var(--s3) 0 var(--s4)}
 }
 </style>
 </head>
@@ -255,20 +274,37 @@ h2 span{display:block;color:var(--acc-t)}
  </div>
  <a class="btn wa" href="https://wa.me/972524713434">שלחו לאסף הודעה</a>
 </section>
-<section class="why" id="why" data-i="0">
- <div class="stage">
-  <div class="wall" aria-hidden="true"><video id="wall" muted loop playsinline preload="none" poster="img/wall.jpg" src="v/wall.mp4"></video></div>
-  <h2>אז למה <br>הסרטונים שלכם <span>לא מביאים לקוחות?</span><small>ואיך אפשר לפתור את זה</small></h2>
-  <ul>
-   <li style="--c:0% 33.5% 61% 33.5%"><div class="fv"><video muted loop playsinline preload="none" poster="img/f1.jpg" src="v/f1.mp4" aria-hidden="true"></video></div>
-    <div class="t"><h3>לא יודעים מה להגיד</h3><p><b>בונים תסריט ביחד,</b> אני ואתם, עוד לפני שמצטלמים.</p><span class="who">בסרטון: שושי, נדל״ן</span></div></li>
-   <li style="--c:39% 67% 22% 0%"><div class="fv"><video muted loop playsinline preload="none" poster="img/f2.jpg" src="v/f2.mp4" aria-hidden="true"></video></div>
-    <div class="t"><h3>קופאים מול המצלמה</h3><p><b>עובדים על זה ביחד.</b> אני מדריך אתכם איך לעמוד ואיך לדבר.</p><span class="who">בסרטון: מועדון פינג פונג</span></div></li>
-   <li style="--c:78% 33.5% 0% 33.5%"><div class="fv"><video muted loop playsinline preload="none" poster="img/f3.jpg" src="v/f3.mp4" aria-hidden="true"></video></div>
-    <div class="t"><h3>הצילום נראה חובבני</h3><p><b>בימוי מלא של הצילום.</b> אני מגיע ומצלם, או מדריך אתכם איך לצלם לבד.</p><span class="who">בסרטון: מאמן אגרוף</span></div></li>
-   <li style="--c:39% 33.5% 22% 33.5%"><div class="fv"><video muted loop playsinline preload="none" poster="img/f4.jpg" src="v/f4.mp4" aria-hidden="true"></video></div>
-    <div class="t"><h3>הסרטון נראה כמו כולם</h3><p><b>אני עורך סרטון שעוצר את הגלילה,</b> ומחזיק את הצופה עד הסוף.</p><span class="who">בסרטון: מתן דיטיילינג, והטיול של אסף</span></div></li>
-  </ul>
+<section class="flow" id="flow">
+ <h2>למה הסרטונים שלכם <span>לא עובדים?</span><small>ואיך אפשר לפתור את זה בעזרת התהליך שלי</small></h2>
+ <div class="knot" aria-hidden="true"></div>
+ <article class="s">
+  <div class="pb"><h3><span>לא יודעים מה להגיד</span></h3><p>הצופה לא מבין למה לפנות דווקא אליכם, וממשיך הלאה.</p></div>
+  <div class="in"><b class="nd">רעיון ותסריט</b>
+   <ol><li>מדברים על העסק שלכם</li><li>בוחרים רעיון לסרטון</li><li>כותבים תסריט ביחד</li></ol>
+   <div class="v"><video muted loop playsinline preload="none" poster="img/f1.jpg" src="v/f1.mp4" aria-hidden="true"></video></div></div>
+ </article>
+ <article class="s">
+  <div class="pb"><h3><span>קופאים מול המצלמה</span></h3><p>הדיבור נשמע מוקרא, והצופה מרגיש את זה מיד.</p></div>
+  <div class="in"><b class="nd">הדרכה</b>
+   <ol><li>איך לעמוד מול המצלמה</li><li>איך לדבר, ובאיזה קצב</li><li>עובדים על זה ביחד, גם אם זו פעם ראשונה</li></ol>
+   <div class="v"><video muted loop playsinline preload="none" poster="img/f2.jpg" src="v/f2.mp4" aria-hidden="true"></video></div></div>
+ </article>
+ <article class="s fork">
+  <div class="pb"><h3><span>הצילום נראה חובבני</span></h3><p>העסק שלכם טוב, אבל בסרטון לא רואים את זה.</p></div>
+  <div class="in"><b class="nd">צילום בבימוי מלא</b>
+   <div class="op">אני מגיע ומצלם</div><div class="op">או מדריך אתכם איך לצלם לבד</div>
+   <div class="v"><video muted loop playsinline preload="none" poster="img/f3.jpg" src="v/f3.mp4" aria-hidden="true"></video></div></div>
+ </article>
+ <article class="s">
+  <div class="pb"><h3><span>הסרטון נראה כמו כולם</span></h3><p>אף אחד לא עוצר, ואף אחד לא נשאר עד הסוף.</p></div>
+  <div class="in"><b class="nd">עריכה</b>
+   <ol><li>פתיחה שעוצרת את הגלילה</li><li>קצב שמחזיק עד הסוף</li><li>סרטון מוכן להעלאה</li></ol>
+   <div class="v"><video muted loop playsinline preload="none" poster="img/f4.jpg" src="v/f4.mp4" aria-hidden="true"></video></div></div>
+ </article>
+ <div class="end"><b class="nd">התוצאה</b>
+  <div class="fr"><a class="v" data-k="box" href="v/w-box.mp4" aria-label="לצפות בסרטון: מאמן אגרוף"><video muted loop playsinline preload="none" poster="img/r-box.jpg" src="v/r-box.mp4" aria-hidden="true"></video><span class="play">0:45</span><p><b>52,000</b>צפיות, ו-3 לקוחות<br>למאמן אגרוף</p></a></div>
+  <div class="tx"><h3>סרטון שמביא <span>צפיות ולקוחות</span></h3><p>בימוי מלא, מהרעיון ועד הסרטון המוכן.</p>
+  <a class="btn wa" href="https://wa.me/972524713434">שלחו לי הודעה</a></div>
  </div>
 </section>
 </main>
@@ -419,7 +455,7 @@ h2 span{display:block;color:var(--acc-t)}
  function show(k,el){from=el;open=true;heroHold(true);pl.hidden=false;main.inert=true;document.documentElement.style.overflow='hidden';
   history.pushState({pl:1},'');for(var n=0;n<LIST.length;n++)if(LIST[n].k===k)load(n);q('.x').focus({preventScroll:true})}
  function hide(){if(!open)return;open=false;v.pause();v.removeAttribute('src');v.load();pl.hidden=true;main.inert=false;document.documentElement.style.overflow='';heroHold(false);if(from)from.focus({preventScroll:true})}
- document.getElementById('proof').addEventListener('click',function(e){var a=e.target.closest('[data-k]');if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();show(a.dataset.k,a)}});
+ main.addEventListener('click',function(e){var a=e.target.closest('[data-k]');if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();show(a.dataset.k,a)}});
  // כפתור "חזרה" בטלפון סוגר את הסרטון ולא יוצא מהאתר
  addEventListener('popstate',hide);function back(){history.back()}
  q('.x').addEventListener('click',back);q('.next').addEventListener('click',function(){load(i+1)});q('.prev').addEventListener('click',function(){load(i-1)});
@@ -432,22 +468,93 @@ h2 span{display:block;color:var(--acc-t)}
   if(ax<12&&ay<12){v.paused?play():v.pause()}else if(Math.max(ax,ay)>45){load(i+((ay>ax?dy<0:dx>0)?1:-1))}});
  addEventListener('keydown',function(e){if(!open)return;if(e.key==='Escape')back();else if(e.target!==rg&&e.key==='ArrowLeft')load(i+1);else if(e.target!==rg&&e.key==='ArrowRight')load(i-1);else if(e.key===' '&&!e.target.closest('button,a,input')){e.preventDefault();v.paused?play():v.pause()}});
 })();
-/* קיר הסרטונים: הגלילה קובעת את השלב (0 = הכותרת, 1 עד 4 = הכאבים). רק הסרטון שרואים מתנגן */
+/* התהליך: החוט נמשך עם הגלילה. LINE = באיזה גובה במסך נמצא הראש של החוט (0 למעלה, 1 למטה) */
 (function(){
- if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- var w=document.getElementById('why'),wall=document.getElementById('wall'),li=[].slice.call(w.querySelectorAll('li')),i=-1,near=false,tick=false;
- w.classList.add('live');
- function play(v){var q=v.play();if(q)q.catch(function(){})}
- function set(n){if(n===i)return;i=n;w.dataset.i=n;
-  li.forEach(function(e,k){var on=k===n-1,v=e.querySelector('video');e.classList.toggle('on',on);if(on&&near){v.currentTime=0;play(v)}else v.pause()});
-  if(near&&n===0)play(wall);else wall.pause()}
- function calc(){tick=false;var b=w.getBoundingClientRect(),h=innerHeight,was=near;
-  near=b.top<h*.9&&b.bottom>0;
-  if(near&&!was){li.forEach(function(e){e.querySelector('video').preload='auto'});i=-1}
-  if(!near&&was){i=-1;wall.pause();li.forEach(function(e){e.querySelector('video').pause()})}
-  if(near)set(Math.max(0,Math.min(4,Math.floor(-b.top/(b.height-h)*5))))}
- function on(){if(!tick){tick=true;requestAnimationFrame(calc)}}
- addEventListener('scroll',on,{passive:true});addEventListener('resize',on);calc();
+ var LINE=.64,ANT=true, // ANT=false: בלי הנמלה, רק החוט
+ F=document.getElementById('flow'),NS='http://www.w3.org/2000/svg',calm=matchMedia('(prefers-reduced-motion:reduce)').matches,
+ svg=document.createElementNS(NS,'svg'),bug=null,main,box=[],END=0,side=[],marks=[],Y=[],STEP=6,total=0,cur=0,goal=0,raf=0,last=0,W=0,near=false;
+ svg.setAttribute('class','th');svg.setAttribute('aria-hidden','true');
+ svg.innerHTML='<defs><linearGradient id="thg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="900" spreadMethod="reflect"><stop offset="0" stop-color="#e58ad9"/><stop offset=".55" stop-color="#ffd9f6"/><stop offset="1" stop-color="#f0a04a"/></linearGradient></defs>';
+ ['b','g','l'].forEach(function(){box.push(svg.appendChild(document.createElementNS(NS,'g')))}); // נקודות, זוהר, חוט
+ F.insertBefore(svg,F.firstChild);F.classList.add('on');
+ if(ANT&&!calm){bug=new Image();bug.src='img/ant-run.webp';bug.alt='';bug.className='bug';F.appendChild(bug)}
+ // כל חוט מחולק לקטעים קצרים, וכך בגלילה הטלפון מצייר מחדש רק את הקטע שזז
+ function mk(d){var PART=300,D=3,add=function(k,d){var p=document.createElementNS(NS,'path');p.setAttribute('class','bgl'[k]);p.setAttribute('d',d);box[k].appendChild(p);return p},
+  b=add(0,d),n=b.getTotalLength(),P=[],o={n:n,P:P,D:D,c:[]},i,q;
+  for(i=0;i<n;i+=D){q=b.getPointAtLength(i);P.push([q.x,q.y])}q=b.getPointAtLength(n);P.push([q.x,q.y]);
+  for(i=0;i<P.length-1;i+=PART/D){var pts=P.slice(i,i+PART/D+1),t='M'+pts.map(function(a){return a[0].toFixed(1)+' '+a[1].toFixed(1)}).join('L'),
+   g=add(1,t),l=add(2,t),m=l.getTotalLength();o.c.push({e:[g,l],a:i*D,z:Math.min(n,(i+pts.length-1)*D),n:m,s:-1})}
+  return o}
+ function put(o,x){o.c.forEach(function(c){var k=x<=c.a?0:x>=c.z?1:(x-c.a)/(c.z-c.a);if(k===c.s)return;c.s=k;
+  c.e.forEach(function(p){p.style.visibility=k?'visible':'hidden';p.style.strokeDasharray=k===1?'none':c.n*k+' '+(c.n+50)})})}
+ function at(x){var P=main.P,f=Math.max(0,x/main.D),i=Math.min(P.length-1,Math.floor(f)),a=P[i],b=P[Math.min(P.length-1,i+1)],k=f-i;return{x:a[0]+(b[0]-a[0])*k,y:a[1]+(b[1]-a[1])*k}}
+ function build(){
+  W=F.clientWidth;var H=F.clientHeight,fb=F.getBoundingClientRect(),wide=innerWidth>=900,d='',px=0,py=0,probe=document.createElementNS(NS,'path');
+  [].slice.call(svg.querySelectorAll('path')).forEach(function(p){p.remove()});side=[];marks=[];
+  svg.setAttribute('width',W);svg.setAttribute('height',H);
+  function r(e){var b=e.getBoundingClientRect(),l=b.left-fb.left,t=b.top-fb.top;return{l:l,t:t,r:l+b.width,b:t+b.height,x:l+b.width/2,y:t+b.height/2,w:b.width}}
+  function len(){probe.setAttribute('d',d);return probe.getTotalLength()}
+  function mark(e){marks.push({e:e,at:len()})}
+  function M(x,y){d='M'+x+' '+y;px=x;py=y}
+  function C(a,b,c,e,x,y){d+='C'+[a,b,c,e,x,y].join(' ');px=x;py=y}
+  // קו ישר עם פינות מעוגלות, כמו בתרשים זרימה
+  function go(pts,R){pts=[[px,py]].concat(pts);for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],c=pts[i+1];
+    if(c){var u=Math.hypot(b[0]-a[0],b[1]-a[1])||1,v=Math.hypot(c[0]-b[0],c[1]-b[1])||1,q=Math.min(R,u/2,v/2);
+     d+='L'+(b[0]-(b[0]-a[0])/u*q)+' '+(b[1]-(b[1]-a[1])/u*q)+'Q'+b[0]+' '+b[1]+' '+(b[0]+(c[0]-b[0])/v*q)+' '+(b[1]+(c[1]-b[1])/v*q)}
+    else d+='L'+b[0]+' '+b[1]}px=pts[pts.length-1][0];py=pts[pts.length-1][1]}
+  // הפקעת: הבלגן שלפני התהליך
+  var k=r(F.querySelector('.knot')),kw=wide?120:88,kh=k.b-k.t,i,n=90;
+  for(i=0;i<=n;i++){var t=i/n,e=Math.sin(Math.PI*t),x=k.x+Math.sin(t*31)*kw*e+Math.sin(t*13)*kw*.35*e,y=k.t+34+kh*.62*t+Math.cos(t*23)*kh*.24*e;if(!i)M(x,y);else d+='L'+x.toFixed(1)+' '+y.toFixed(1)}
+  px=x;py=y;
+  var R=wide?34:20,S=[].slice.call(F.querySelectorAll('.s'));
+  S.forEach(function(s,i){
+   var h=r(s.querySelector('h3 span')),nd=s.querySelector('.nd'),N=r(nd),ex=wide?h.r+44:W-11,sy=h.y+3,top=wide?h.t-48:py+(h.t-py)*.5;
+   go([[px,top],[ex,top],[ex,sy],[h.r,sy]],R);
+   // המחיקה של הבעיה
+   C(h.r-h.w*.3,sy-5,h.l+h.w*.35,sy+6,h.l-6,sy-1);marks.push({e:s.querySelector('.pb'),at:len(),c:'done'});
+   if(wide)go([[N.r,N.y]],R);else go([[11,sy-1],[11,N.y],[N.l,N.y]],R);
+   mark(nd);
+   var v=s.querySelector('.v');
+   if(s.classList.contains('fork')){
+    var o=s.querySelectorAll('.op'),a=r(o[0]),b=r(o[1]),V=r(v),m1=(N.b+a.t)/2,m2=(a.b+V.t)/2;
+    d+='L'+N.x+' '+N.b;px=N.x;py=N.b;var l0=len();
+    go([[N.x,m1],[a.x,m1],[a.x,a.t]],R);mark(o[0]);marks.push({e:o[1],at:len()});d+='L'+a.x+' '+a.b;py=a.b;go([[a.x,m2],[N.x,m2],[N.x,V.t]],R);mark(v);
+    var l1=len(),f='M'+N.x+' '+N.b,sv=d;d=f;px=N.x;py=N.b;go([[N.x,m1],[b.x,m1],[b.x,b.t]],R);d+='L'+b.x+' '+b.b;py=b.b;go([[b.x,m2],[N.x,m2],[N.x,V.t]],R);
+    side.push({d:d,a:l0,z:l1});d=sv+'L'+V.x+' '+V.b;px=V.x;py=V.b;
+   }else{
+    var L=[].slice.call(s.querySelectorAll('li')),rx=r(L[0]).r-23;
+    d+='L'+rx+' '+N.b;px=rx;py=N.b;
+    L.forEach(function(e,j){var q=r(e);go([[rx,q.t+13]],R);mark(e);if(j===1)mark(v)});
+    var bot=Math.max(r(v).b,r(L[L.length-1]).b);if(wide)go([[rx,bot+8]],R)}
+  });
+  // הסוף: החוט הופך למסגרת של הסרטון המוכן
+  var E=F.querySelector('.end'),nd=E.querySelector('.nd'),N=r(nd),f=r(E.querySelector('.fr')),mid=N.t-(wide?48:40),q=22,b=2;
+  go([[px,mid],[N.x,mid],[N.x,N.t]],R);mark(nd);d+='L'+N.x+' '+N.b;px=N.x;py=N.b;
+  go([[f.x,f.t+b],[f.l+b,f.t+b],[f.l+b,f.b-b],[f.r-b,f.b-b],[f.r-b,f.t+b],[f.x,f.t+b]],q);mark(E.querySelector('.v'));
+  marks[marks.length-1].at-=(f.b-f.t);END=marks[marks.length-2].at+30;
+  main=mk(d);total=main.n;side.forEach(function(s){s.o=mk(s.d)});
+  // לכל אורך של חוט: כמה נמוך הוא הגיע
+  Y=[];for(var z=0,mx=0;z<=total;z+=STEP){mx=Math.max(mx,at(z).y);Y.push(mx)}
+  if(calm)cur=total;aim();draw()}
+ function aim(){var y=innerHeight*LINE-F.getBoundingClientRect().top,a=0,b=Y.length;while(a<b){var m=(a+b)>>1;if(Y[m]<=y)a=m+1;else b=m}goal=calm||a>=Y.length?total:Math.max(0,(a-1)*STEP);if(goal>END)goal=total} // המסגרת של הסרטון המוכן נסגרת בתנועה אחת
+ function draw(){
+  put(main,cur);side.forEach(function(s){put(s.o,(cur-s.a)/(s.z-s.a)*s.o.n)});
+  marks.forEach(function(m){var k=cur>=m.at-2;if(k===m.k)return;m.k=k;m.e.classList.toggle(m.c||'lit',k);var v=m.e.classList.contains('v')&&m.e.querySelector('video');if(v)film(v)});
+  if(bug){var p=at(cur),q=at(Math.max(0,cur-14)),dx=p.x-q.x,dy=p.y-q.y,g;
+   if(Math.hypot(dx,dy)<30&&Math.hypot(dx,dy)>1){g=Math.atan2(dy,dx)*57.3+90;var o=bug.g||0,df=((g-o)%360+540)%360-180;bug.g=o+df*.3}
+   if(cur>=total-1)bug.g=0;bug.style.zIndex=cur>END?2:-1;
+   bug.style.transform='translate('+p.x+'px,'+p.y+'px) rotate('+((bug.g||0)+Math.sin(cur/9)*5)+'deg)'}}
+ function tick(now){raf=0;var dt=Math.min(.05,(now-(last||now-16))/1000);last=now;var df=goal-cur,mv=df*(1-Math.exp(-dt*4.5)),cap=(900+Math.abs(df)*1.6)*dt;
+  cur+=Math.max(-cap,Math.min(cap,mv));if(Math.abs(goal-cur)<.6)cur=goal;draw();if(cur!==goal)raf=requestAnimationFrame(tick);else last=0}
+ function kick(){if(calm||!main)return;aim();if(cur!==goal&&!raf)raf=requestAnimationFrame(tick)}
+ addEventListener('scroll',kick,{passive:true});
+ var tm=0;new ResizeObserver(function(){clearTimeout(tm);tm=setTimeout(function(){build();kick()},80)}).observe(F);
+ (document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){build();kick()});
+ // סרטון מתנגן רק כשרואים אותו וכשהחוט כבר הגיע אליו. נטען קצת לפני, כדי שלא יתעכב
+ if(!calm){[].forEach.call(F.querySelectorAll('video'),function(v){
+  new IntersectionObserver(function(a){v.seen=a[a.length-1].isIntersecting;film(v)},{threshold:.15}).observe(v);
+  var pre=new IntersectionObserver(function(a){if(a[0].isIntersecting){v.preload='auto';pre.disconnect()}},{rootMargin:'900px 0px'});pre.observe(v)})}
+ function film(v){if(calm)return;if(v.seen&&v.parentNode.classList.contains('lit')){var q=v.play();if(q)q.catch(function(){})}else v.pause()}
 })();
 </script>
 </body>
