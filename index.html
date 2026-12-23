@@ -106,6 +106,14 @@ main:focus{outline:none}
 .cap span{display:block;font-weight:700;font-size:17px;line-height:1.35;margin-top:4px}
 .play{position:absolute;z-index:1;top:12px;left:12px;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;background:#14121cb3;font-size:15px;font-weight:700}
 .play::before{content:"";border:solid transparent;border-width:6px 0 6px 10px;border-left-color:#fff}
+/* טלפון: הסרטון נשאר נקי, והתוצאה כתובה מתחתיו ומתחלפת איתו */
+.res{display:grid;padding:var(--s3) var(--s3) 0;text-align:center}
+.res p{grid-area:1/1;margin:0;font-weight:700;font-size:18px;line-height:1.35;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s,visibility .35s}
+.res .on{visibility:visible;opacity:1;transform:none}
+.res b{font-weight:900;font-size:40px;line-height:1;letter-spacing:-.02em}
+.res span{display:block;margin-top:4px}.res em{font-style:normal;font-weight:900;color:var(--acc)}
+@media (max-width:899px){.card .cap,.card::after{display:none}}
+@media (min-width:900px){.res{display:none}}
 .dots{display:flex;justify-content:center;gap:var(--s1);margin-top:var(--s2)}
 .dots i{width:8px;height:8px;border-radius:4px;background:#14121c33;transition:width .3s,background .3s}
 .dots .on{width:24px;background:var(--acc)}
@@ -296,8 +304,8 @@ h2 span{display:block;color:var(--acc-t)}
  <div class="media">
   <canvas id="lines" aria-hidden="true"></canvas>
   <div class="st wait" id="st">
-  <div class="w" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/h-box.webp" data-src="v/h-box.mp4"></video><p><b>52,000</b>צפיות<br>ו-3 לקוחות</p><i></i></div>
-  <div class="w" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/h-pong.webp" data-src="v/h-pong.mp4"></video><p><b>38,000</b>צפיות בעמוד<br>ו-3 לקוחות</p><i></i></div>
+  <div class="w" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/h-box.webp" data-src="v/h-box.mp4"></video><p><b>52,000</b>צפיות בסרטון אחד</p><i></i></div>
+  <div class="w" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/h-pong.webp" data-src="v/h-pong.mp4"></video><p><b>38,000</b>צפיות ב-7 סרטונים</p><i></i></div>
   <div class="w" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/h-shoshi.webp" data-src="v/h-shoshi.mp4"></video><p><span class="n">שושי, נדל״ן</span></p><i></i></div>
   <div class="w" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/h-matan.webp" data-src="v/h-matan.mp4"></video><p><span class="n">מתן דיטיילינג</span></p><i></i></div>
   <div class="w" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/h-shop.webp" data-src="v/h-shop.mp4"></video><p><span class="n">חנות יד שנייה</span></p><i></i></div>
@@ -310,7 +318,7 @@ h2 span{display:block;color:var(--acc-t)}
   <h1>סרטונים שמביאים <span>צפיות ולקוחות</span></h1>
   <p class="sub"><b>בימוי מלא,</b> מהרעיון והתסריט ועד העריכה. גם אם אף פעם לא עמדתם מול מצלמה.</p>
   <a class="btn" id="cta" href="https://wa.me/972524713434">שלחו לאסף הודעה</a>
-  <p class="sr">סרטון למאמן אגרוף: 52,000 צפיות ו-3 לקוחות. עמוד של מועדון פינג פונג: 38,000 צפיות ו-3 לקוחות. סרטון של אסף עצמו: 330,000 צפיות.</p>
+  <p class="sr">מאמן אגרוף: 52,000 צפיות בסרטון אחד, שהביא לו 3 לקוחות. מועדון פינג פונג: 38,000 צפיות ב-7 סרטונים, והעמוד הביא למועדון 3 לקוחות. סרטון של אסף עצמו: 330,000 צפיות.</p>
  </div>
 </section>
 <section class="proof" id="proof">
@@ -320,10 +328,15 @@ h2 span{display:block;color:var(--acc-t)}
  <p class="hint">לחצו על סרטון, והוא ייפתח מלא עם קול.</p>
  </div>
  <div class="fan" id="fan">
-  <a class="card" data-k="box" data-p="0" href="v/w-box.mp4" aria-label="לצפות בסרטון: מאמן אגרוף"><video muted loop playsinline preload="none" data-poster="img/r-box.webp" src="v/r-box.mp4" aria-hidden="true"></video><span class="play">0:45</span><div class="cap"><b>52,000</b><span>צפיות, ו-3 לקוחות<br>למאמן אגרוף</span></div></a>
-  <a class="card" data-k="pong" data-p="1" href="v/w-pong.mp4" aria-label="לצפות בסרטון: מועדון פינג פונג"><video muted loop playsinline preload="none" data-poster="img/r-pong.webp" src="v/r-pong.mp4" aria-hidden="true"></video><span class="play">1:11</span><div class="cap"><b>38,000</b><span>צפיות בעמוד, ו-3 לקוחות<br>למועדון פינג פונג</span></div></a>
+  <a class="card" data-k="box" data-p="0" href="v/w-box.mp4" aria-label="לצפות בסרטון: מאמן אגרוף"><video muted loop playsinline preload="none" data-poster="img/r-box.webp" src="v/r-box.mp4" aria-hidden="true"></video><span class="play">0:45</span><div class="cap"><b>52,000</b><span>צפיות בסרטון אחד.<br>הוא הביא למאמן 3 לקוחות</span></div></a>
+  <a class="card" data-k="pong" data-p="1" href="v/w-pong.mp4" aria-label="לצפות בסרטון: מועדון פינג פונג"><video muted loop playsinline preload="none" data-poster="img/r-pong.webp" src="v/r-pong.mp4" aria-hidden="true"></video><span class="play">1:11</span><div class="cap"><b>38,000</b><span>צפיות ב-7 סרטונים.<br>העמוד הביא למועדון 3 לקוחות</span></div></a>
   <a class="card" data-k="trip" data-p="2" href="v/w-trip.mp4" aria-label="לצפות בסרטון: הטיול של אסף"><video muted loop playsinline preload="none" data-poster="img/r-trip.webp" src="v/r-trip.mp4" data-wide="r-tripw" aria-hidden="true"></video><span class="play">0:39</span><div class="cap"><b>330,000</b><span>צפיות בסרטון <br>של אסף עצמו</span></div></a>
  </div>
+ </div>
+ <div class="res" id="res" aria-hidden="true">
+  <p class="on"><b>52,000</b> צפיות בסרטון אחד<span>הסרטון הביא למאמן אגרוף <em>3 לקוחות</em></span></p>
+  <p><b>38,000</b> צפיות ב-7 סרטונים<span>העמוד הביא למועדון פינג פונג <em>3 לקוחות</em></span></p>
+  <p><b>330,000</b> צפיות בסרטון אחד<span>סרטון של אסף עצמו</span></p>
  </div>
  <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
  <h3 class="more"><span class="phone">עוד עסקים שאסף צילם</span><span class="wide">עוד סרטונים של אסף</span></h3>
@@ -353,7 +366,7 @@ h2 span{display:block;color:var(--acc-t)}
   <article class="s"><h3><span>הסרטון נראה כמו כולם</span></h3><p class="y">אף אחד לא עוצר, ואף אחד לא נשאר עד הסוף.</p>
    <div class="in"><div class="tx"><b class="nd">עריכה</b><ol><li>פתיחה שעוצרת את הגלילה</li><li>קצב שמחזיק עד הסוף</li><li>סרטון מוכן להעלאה</li></ol></div>
    <div class="v"><video muted loop playsinline preload="none" data-poster="img/f4.webp" src="v/f4.mp4" aria-hidden="true"></video></div></div></article>
-  <article class="s end"><div class="tx"><h3>סרטון שמביא <em>צפיות ולקוחות</em></h3><p><b>52,000</b>צפיות, ו-3 לקוחות<br>למאמן אגרוף</p></div>
+  <article class="s end"><div class="tx"><h3>סרטון שמביא <em>צפיות ולקוחות</em></h3><p><b>52,000</b>צפיות בסרטון אחד.<br>הוא הביא למאמן 3 לקוחות</p></div>
    <a class="v" data-k="box" href="v/w-box.mp4" aria-label="לצפות בסרטון: מאמן אגרוף"><video muted loop playsinline preload="none" data-poster="img/r-box.webp" src="v/r-box.mp4" aria-hidden="true"></video><span class="play">0:45</span></a></article>
  </div>
  <div class="go" id="go"><button class="back" type="button" aria-label="לשלב הקודם" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -493,9 +506,9 @@ window.lazyPosters=function(){var MORE=900,io=new IntersectionObserver(function(
 (function(){
  var TURN=3500, // כל כמה אלפיות שנייה המניפה מתחלפת
  calm=matchMedia('(prefers-reduced-motion:reduce)').matches,
- fan=document.getElementById('fan'),cards=[].slice.call(fan.children),dots=document.getElementById('dots').children,
+ fan=document.getElementById('fan'),cards=[].slice.call(fan.children),dots=document.getElementById('dots').children,res=document.getElementById('res').children,
  path=document.getElementById('path'),st=[].slice.call(path.children),c=0,timer=0,seen=false,held=false,sx=0,sy=0,moved=false;
- function show(n){c=(n+3)%3;cards.forEach(function(e,i){e.dataset.p=(i-c+3)%3;dots[i].className=i===c?'on':''})}
+ function show(n){c=(n+3)%3;cards.forEach(function(e,i){e.dataset.p=(i-c+3)%3;dots[i].className=res[i].className=i===c?'on':''})}
  function run(){clearInterval(timer);if(seen&&!held&&!calm)timer=setInterval(function(){if(!window.still)show(c+1)},TURN)}
  fan.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;moved=false});
  fan.addEventListener('pointerup',function(e){var d=e.clientX-sx;if(Math.abs(d)>35&&Math.abs(d)>Math.abs(e.clientY-sy)){moved=true;held=true;run();show(c+(d>0?1:-1))}});
@@ -517,8 +530,8 @@ if(document.readyState==='complete')lazyPosters();else addEventListener('load',l
 /* הנגן. כדי להוסיף עבודה: שורה כאן, וכרטיס עם אותו data-k בדף */
 (function(){
  var B='בימוי, צילום ועריכה',LIST=[
- {k:'box',n:'מאמן אגרוף',r:'52,000 צפיות, 3 לקוחות',d:B,m:'מאמן האגרוף'},
- {k:'pong',n:'מועדון פינג פונג',r:'38,000 צפיות בעמוד, 3 לקוחות',d:'הכול מאפס, כולל ניהול העמוד',m:'מועדון הפינג פונג'},
+ {k:'box',n:'מאמן אגרוף',r:'52,000 צפיות בסרטון אחד, 3 לקוחות',d:B,m:'מאמן האגרוף'},
+ {k:'pong',n:'מועדון פינג פונג',r:'38,000 צפיות ב-7 סרטונים, 3 לקוחות',d:'הכול מאפס, כולל ניהול העמוד',m:'מועדון הפינג פונג'},
  {k:'trip',n:'הטיול של אסף',r:'330,000 צפיות',d:'סרטון של אסף עצמו'},
  {k:'shoshi',n:'שושי, נדל״ן',d:B,m:'שושי'},
  {k:'matan',n:'מתן דיטיילינג',d:B,m:'מתן דיטיילינג'},
