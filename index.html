@@ -278,11 +278,10 @@ h2 span{display:block;color:var(--acc-t)}
 .bye .btn{display:grid;width:100%}
 .foot{padding-bottom:var(--s3)}
 }
-/* הנקודה הסגולה שמלווה את האצבע ואת העכבר. גודל: --z */
+/* הנקודה הסגולה: מופיעה רק בזמן נגיעה או לחיצה, ונעלמת. גודל: --z */
 .dot{--z:52px;position:fixed;z-index:250;left:0;top:0;width:var(--z);height:var(--z);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,#d65bc8d9,#b53fa899 34%,#a8329a40 64%,#a8329a00);opacity:0;scale:.4;transition:opacity .45s,scale .45s cubic-bezier(.16,.9,.25,1);will-change:translate,scale}
 .dot.t{--z:112px}
-.dot.on{opacity:1;scale:1}
-.dot.on.dn{scale:1.35}
+.dot.on{opacity:1;scale:1;transition-duration:.12s,.3s}
 .dot.bye2{scale:1.5}
 @media (prefers-reduced-motion:reduce){.dot{display:none}}
 </style>
@@ -584,26 +583,32 @@ if(document.readyState==='complete')lazyPosters();else addEventListener('load',l
  function on(){if(!q){q=true;requestAnimationFrame(look)}}
  addEventListener('scroll',on,{passive:true});addEventListener('resize',on);addEventListener('load',on);look();
 })();
-/* הנקודה הסגולה: מלווה את האצבע (גם בזמן גלילה) ואת העכבר. רק מאזינה, ולא חוסמת לחיצה או גלילה */
+/* הנקודה הסגולה: מופיעה רק כשנוגעים או לוחצים, מלווה את התנועה ונעלמת. רק מאזינה, ולא חוסמת לחיצה או גלילה */
 (function(){
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  var SOFT=70, // כמה הנקודה "נגררת" אחרי האצבע, באלפיות שנייה. 0 = צמודה
- d=document.createElement('div'),c=d.classList,x=0,y=0,tx=0,ty=0,raf=0,last=0,o={passive:true,capture:true};
+ STILL=900, // אצבע שלא זזה: אחרי כמה אלפיות שנייה הנקודה נעלמת
+ MIN=140, // כמה זמן לפחות רואים אותה בלחיצה קצרה
+ d=document.createElement('div'),c=d.classList,x=0,y=0,tx=0,ty=0,raf=0,last=0,timer=0,born=0,down=false,o={passive:true,capture:true};
  d.className='dot';d.setAttribute('aria-hidden','true');document.body.appendChild(d);
  function put(){d.style.translate=x.toFixed(1)+'px '+y.toFixed(1)+'px'}
  function step(t){var k=SOFT?1-Math.exp(-Math.min(50,t-last)/SOFT):1;last=t;x+=(tx-x)*k;y+=(ty-y)*k;
   if(Math.abs(tx-x)+Math.abs(ty-y)<.3){x=tx;y=ty;raf=0}else raf=requestAnimationFrame(step);put()}
  function to(a,b,jump){tx=a;ty=b;if(jump){x=a;y=b;put()}else if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
- function hide(){c.remove('on','dn')}
+ function hide(){clearTimeout(timer);c.remove('on');c.add('bye2')}
+ function begin(a,b,touch){c.toggle('t',touch);c.remove('bye2');c.add('on');born=Date.now();to(a,b,true);wait(STILL)}
+ function move(a,b){if(!c.contains('on')){begin(a,b,c.contains('t'));return}to(a,b);wait(STILL)}
+ function wait(ms){clearTimeout(timer);timer=setTimeout(hide,ms)}
+ function end(){wait(Math.max(0,MIN-(Date.now()-born)))}
  // אצבע: אירועי touch ולא pointer, כי pointer נקטע ברגע שהדף מתחיל לזוז
- addEventListener('touchstart',function(e){var f=e.touches[0];c.remove('bye2');c.add('t','on');to(f.clientX,f.clientY,true)},o);
- addEventListener('touchmove',function(e){var f=e.touches[0];to(f.clientX,f.clientY)},o);
- ['touchend','touchcancel'].forEach(function(n){addEventListener(n,function(e){if(!e.touches.length){hide();c.add('bye2')}},o)});
- // עכבר
- addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var first=!c.contains('on');c.remove('t','bye2');to(e.clientX,e.clientY,first);c.add('on')},o);
- addEventListener('pointerdown',function(e){if(e.pointerType!=='touch')c.add('dn')},o);
- ['pointerup','pointercancel'].forEach(function(n){addEventListener(n,function(){c.remove('dn')},o)});
- document.documentElement.addEventListener('mouseleave',hide);addEventListener('blur',hide);
+ addEventListener('touchstart',function(e){var f=e.touches[0];begin(f.clientX,f.clientY,true)},o);
+ addEventListener('touchmove',function(e){var f=e.touches[0];move(f.clientX,f.clientY)},o);
+ ['touchend','touchcancel'].forEach(function(n){addEventListener(n,function(e){if(!e.touches.length)end()},o)});
+ // עכבר: רק כשהכפתור לחוץ
+ addEventListener('pointerdown',function(e){if(e.pointerType!=='touch'){down=true;begin(e.clientX,e.clientY,false)}},o);
+ addEventListener('pointermove',function(e){if(down&&e.pointerType!=='touch')move(e.clientX,e.clientY)},o);
+ ['pointerup','pointercancel'].forEach(function(n){addEventListener(n,function(e){if(down&&e.pointerType!=='touch'){down=false;end()}},o)});
+ addEventListener('blur',function(){down=false;hide()});
 })();
 </script>
 </body>
