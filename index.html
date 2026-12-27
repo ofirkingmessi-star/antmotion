@@ -259,13 +259,17 @@ h2 span{display:block;color:var(--acc-t)}
 .rg{max-width:440px;margin:auto}.rev h3{font-size:clamp(24px,6.6vw,34px);font-weight:900;line-height:1.2}.rev em{font-style:normal;color:var(--acc)}
 .who{font-size:17px;line-height:1.4;color:var(--pmut);margin:var(--s1) 0 12px}.who b{color:var(--bg);font-weight:900;font-size:19px}
 .rev video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;background:#0b0a10;box-shadow:0 18px 40px #14121c40}
-.ms article{margin-top:var(--s4)}
+.ms article{margin-top:var(--s5)}
 .open{display:block;width:100%;padding:0;border:0;background:none;color:var(--acc);font:700 18px/1.3 Heebo,Arial,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.open img{display:block;width:100%;height:auto}.open [hidden]{display:none}
-.open span{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-top:10px;border-radius:26px;box-shadow:inset 0 0 0 2px var(--acc)}.open u{text-decoration:none}
+.wa-s{display:block;overflow:hidden;border-radius:22px;box-shadow:0 0 0 1px #14121c26,0 14px 34px #14121c40}.wa-s img{display:block;width:100%;height:auto}
+.wa-s.cut{aspect-ratio:946/994}.open[aria-expanded=true] .cut{aspect-ratio:auto}
+.pf{display:flex;align-items:center;gap:12px;margin:12px 0}.pf img{flex:none;width:52px;height:52px;border-radius:50%}
+.open .pill{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-top:12px;border-radius:26px;box-shadow:inset 0 0 0 2px var(--acc)}.open u{text-decoration:none}
 .open svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:rotate .25s}.open[aria-expanded=true] svg{rotate:180deg}
 .rev .open:focus-visible,.rev video:focus-visible{outline:3px solid var(--bg);outline-offset:4px;border-radius:20px}
-@media (min-width:900px){.rev{padding:var(--s6) var(--s4)}.rg{max-width:920px;display:grid;grid-template-columns:400px 1fr;gap:var(--s5);align-items:start}.ms article:first-child{margin-top:0}}
+@media (min-width:900px){.rev{padding:var(--s6) var(--s4)}.rg{max-width:900px;display:grid;grid-template-columns:400px 400px;justify-content:center;gap:var(--s5);align-items:start}.ms article:first-child{margin-top:0}}
+@media (min-width:1080px){.rg{max-width:1120px;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}.ms{display:contents}.ms article{margin-top:0}
+.rev h3{font-size:26px;min-height:3.6em}.rev .who{display:flex;align-items:center;gap:12px;min-height:52px;margin:12px 0}.mt .who{gap:0}}
 /* הסיום: אסף, כמה מילים שלו, ושתי שאלות שכותבות את ההודעה */
 .bye{position:relative;overflow:hidden;overflow:clip;background:radial-gradient(120% 60% at 50% 0,#5a2c66,#0000 75%),linear-gradient(#2a1735,#17131f 78%);padding:var(--s4) var(--s3) var(--s5)}
 .bye .pic{position:relative;width:min(100%,400px);margin:0 auto -34px}
@@ -389,10 +393,13 @@ h2 span{display:block;color:var(--acc-t)}
  <article class="mt"><h3>״באמת <em>חוויית שירות מטורפת</em>״</h3><p class="who"><b>מתן</b>, דיטיילינג לרכבים</p>
   <video controls playsinline preload="none" poster="img/rev-matan.webp" src="v/rev-matan.mp4" aria-label="מתן ממליץ על אסף, 19 שניות, עם כתוביות"></video></article>
  <div class="ms">
-  <article><p class="who"><b>נועם חוטה</b>, מאמן אגרוף</p>
-   <button type="button" class="open" aria-expanded="false"><img class="sh" src="img/rev-noam.webp" alt="אסף יצר לי סרטון איכותי עם איכות ועריכה טובה שמושך את העין" width="678" height="211" loading="lazy"><img class="fu" src="img/rev-noam-full.webp" alt="אסף זמין ועם ראש פתוח לפי הדמיון שלך פלוס הכוונה לכיוון משיכת העין של הקהל כמאמן איגרוף שהיה לו תמונה של איך הוא רוצה שזה יראה פלוס ההכוונה של אסף לדיוק ומשיכת הלקוח אסף יצר לי סרטון איכותי עם איכות ועריכה טובה שמושך את העין חוץ מהמקצועיות שלו היה אנרגיות טובות והכל נעשה מאהבה של העבודה שלו" width="678" height="685" loading="lazy" hidden><span><u>לקרוא את ההמלצה המלאה</u><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span></button></article>
-  <article><p class="who"><b>אופיר גלזר</b></p>
-   <button type="button" class="open" aria-expanded="false"><img class="sh" src="img/rev-ofir.webp" alt="לא ידעתי לעמוד מול מצלמה אסף הסביר לי מאפס עד מאה באמת איך מדברים מה עושים שפת גוף" width="680" height="268" loading="lazy"><img class="fu" src="img/rev-ofir-full.webp" alt="חבר'ה חייב להמליץ על אסף שהוא קודם כול בן אדם טוב, ומרגישים את זה בכל שיחה איתו ושנייה. היחס שלו אישי באמת הוא נותן לך את הערות המקצועיות כשצריך אני לדוגמא לא ידעתי לעמוד מול מצלמה אסף הסביר לי מאפס עד מאה באמת איך מדברים מה עושים שפת גוף הכל. כל זה הוא עשה באמת בחיוך אמיתי מה שבאמת עזר לי. בקיצור מקצוען שעושה הכול מאהבה למקצוע. אין הרבה אנשים שנותנים יחס כזה, ולכן היה לי חשוב לכתוב את זה. אופיר גלזר" width="680" height="1264" loading="lazy" hidden><span><u>לקרוא את ההמלצה המלאה</u><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span></button></article>
+  <!-- צילומי המסך המקוריים. רק נחתכו הודעות שלפני ההמלצה, ואף מילה לא שונתה -->
+  <article><h3>״אסף יצר לי <em>סרטון איכותי</em>״</h3>
+   <div class="who pf"><img src="img/av-noam.webp" alt="" width="52" height="52" loading="lazy"><p><b>נועם חוטה</b><br>מאמן אגרוף</p></div>
+   <div class="wa-s"><img src="img/rev-noam.webp" alt="צילום מסך של ההודעה בוואטסאפ: אסף זמין ועם ראש פתוח לפי הדמיון שלך פלוס הכוונה לכיוון משיכת העין של הקהל כמאמן איגרוף שהיה לו תמונה של איך הוא רוצה שזה יראה פלוס ההכוונה של אסף לדיוק ומשיכת הלקוח אסף יצר לי סרטון איכותי עם איכות ועריכה טובה שמושך את העין חוץ מהמקצועיות שלו היה אנרגיות טובות והכל נעשה מאהבה של העבודה שלו" width="946" height="1171" loading="lazy"></div></article>
+  <article><h3>״לא ידעתי לעמוד מול מצלמה <em>אסף הסביר לי מאפס עד מאה</em>״</h3>
+   <div class="who pf"><img src="img/av-ofir.webp" alt="" width="52" height="52" loading="lazy"><p><b>אופיר גלזר</b></p></div>
+   <button type="button" class="open" aria-expanded="false"><span class="wa-s cut"><img src="img/rev-ofir.webp" alt="צילום מסך של ההודעה בוואטסאפ: חבר'ה חייב להמליץ על אסף שהוא קודם כול בן אדם טוב, ומרגישים את זה בכל שיחה איתו ושנייה. היחס שלו אישי באמת הוא נותן לך את הערות המקצועיות כשצריך אני לדוגמא לא ידעתי לעמוד מול מצלמה אסף הסביר לי מאפס עד מאה באמת איך מדברים מה עושים שפת גוף הכל. כל זה הוא עשה באמת בחיוך אמיתי מה שבאמת עזר לי. בקיצור מקצוען שעושה הכול מאהבה למקצוע. אין הרבה אנשים שנותנים יחס כזה, ולכן היה לי חשוב לכתוב את זה. אופיר גלזר" width="946" height="1615" loading="lazy"></span><span class="pill"><u>לקרוא את ההמלצה המלאה</u><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span></button></article>
  </div></div>
 </section>
 <section class="bye" id="bye">
@@ -608,7 +615,7 @@ if(document.readyState==='complete')lazyPosters();else addEventListener('load',l
 })();
 /* המלצות: לחיצה פותחת את ההודעה המלאה באותו מקום, ולחיצה נוספת סוגרת */
 [].forEach.call(document.querySelectorAll('.open'),function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';
- b.setAttribute('aria-expanded',o);b.querySelector('.sh').hidden=o;b.querySelector('.fu').hidden=!o;b.querySelector('u').textContent=o?'לסגור':'לקרוא את ההמלצה המלאה';
+ b.setAttribute('aria-expanded',o);b.querySelector('u').textContent=o?'לסגור':'לקרוא את ההמלצה המלאה';
  if(!o)b.closest('article').scrollIntoView({block:'nearest'})})});
 /* הסיום: הבחירות כותבות את ההודעה. בלי בחירה יוצאת הודעה כללית */
 (function(){
@@ -618,7 +625,7 @@ if(document.readyState==='complete')lazyPosters();else addEventListener('load',l
   m.textContent=t;a.href=waLink(t)}
  f.addEventListener('change',write);write();
  // הכפתור הצף נעלם רק כשהוא עומד על כפתור אחר, על הבחירות או על ההודעה
- var b=document.getElementById('float'),L=[].slice.call(document.querySelectorAll('main .btn,.go button,.ask label,#msg,.rev video,.open span')),q=false;
+ var b=document.getElementById('float'),L=[].slice.call(document.querySelectorAll('main .btn,.go button,.ask label,#msg,.rev video,.open .pill')),q=false;
  function look(){q=false;var r={l:b.offsetLeft-6,r:b.offsetLeft+b.offsetWidth+6,t:b.offsetTop-6,b:b.offsetTop+b.offsetHeight+6};
   b.classList.toggle('off',L.some(function(e){var c=e.getBoundingClientRect();return c.width&&c.left<r.r&&c.right>r.l&&c.top<r.b&&c.bottom>r.t}))}
  function on(){if(!q){q=true;requestAnimationFrame(look)}}
