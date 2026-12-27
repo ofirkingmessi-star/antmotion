@@ -103,6 +103,7 @@ main:focus{outline:none}
 .card[data-p="2"]{z-index:1;transform:translateX(62%) scale(.8) rotate(4deg)}
 .cap{position:absolute;z-index:1;inset:auto var(--s2) var(--s2);transition:opacity .3s}
 .cap b{display:block;font-weight:900;font-size:50px;line-height:1;letter-spacing:-.02em}
+.cap i{display:block;font-style:normal;font-weight:700;font-size:17px;line-height:1.3;margin-bottom:6px}
 .cap span{display:block;font-weight:700;font-size:17px;line-height:1.35;margin-top:4px}
 .play{position:absolute;z-index:1;top:12px;left:12px;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;background:#14121cb3;font-size:15px;font-weight:700}
 .play::before{content:"";border:solid transparent;border-width:6px 0 6px 10px;border-left-color:#fff}
@@ -111,7 +112,7 @@ main:focus{outline:none}
 .res p{grid-area:1/1;margin:0;font-weight:700;font-size:18px;line-height:1.35;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s,visibility .35s}
 .res .on{visibility:visible;opacity:1;transform:none}
 .res b{font-weight:900;font-size:40px;line-height:1;letter-spacing:-.02em}
-.res span{display:block;margin-top:4px}.res em{font-style:normal;font-weight:900;color:var(--acc)}
+.res i{display:block;font-style:normal;margin-bottom:6px}.res span{display:block;margin-top:4px}.res em{font-style:normal;font-weight:900;color:var(--acc)}
 @media (max-width:899px){.card .cap,.card::after{display:none}}
 @media (min-width:900px){.res{display:none}}
 .dots{display:flex;justify-content:center;gap:var(--s1);margin-top:var(--s2)}
@@ -123,6 +124,7 @@ main:focus{outline:none}
 .mini{flex:none;width:132px;color:inherit;text-decoration:none}
 .mini div{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#ddd5c8}
 .mini b{display:block;font-size:16px;line-height:1.3;margin-top:var(--s1)}
+.mini small{display:block;font-size:14px;font-weight:700;line-height:1.3;margin-top:2px}
 .mini .play{top:8px;left:8px;height:28px;padding:0 10px;color:#fff}
 /* המסלול מרעיון לסרטון: שורה אחת, חץ אחרי חץ. בטלפון התוצאה יורדת לשורה שנייה */
 .path{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 0;margin:var(--s3) 0 0;padding:0 var(--s2);font-weight:700;font-size:clamp(15px,4.3vw,17px);line-height:1.4}
@@ -156,7 +158,7 @@ main:focus{outline:none}
 /* טלפון: שושי גדולה, ומתן והחנות לידה */
 .row{display:grid;grid-template:1fr 1fr/1.42fr 1fr;gap:10px;height:min(95vw,440px);max-width:520px;margin:auto;overflow:visible}
 .mini{position:relative;width:auto;min-height:0;min-width:0}.mini div{height:100%;aspect-ratio:auto;border-radius:16px;box-shadow:0 10px 28px #14121c33}
-.mini div::after{content:"";position:absolute;inset:0;background:linear-gradient(#14121c00 60%,#14121cd9)}
+.mini div::after{content:"";position:absolute;inset:0;background:linear-gradient(#14121c00 45%,#14121cf0 82%)}
 .mini b{position:absolute;inset:auto 12px 10px 8px;margin:0;color:#fff;font-weight:900;line-height:1.2}
 .mini[data-k="shoshi"]{grid-area:1/1/3/2}.mini[data-k="shoshi"] b{font-size:20px}
 .mini[data-k="idf"]{display:none}
@@ -251,6 +253,19 @@ h2 span{display:block;color:var(--acc-t)}
 .go{margin-top:var(--s2)}
 }
 @media (prefers-reduced-motion:reduce){.flow *,.flow *::before,.flow *::after{transition:none!important}}
+/* המלצות: הסרטון של מתן, ומכל הודעה רק השורות החזקות. לחיצה על ההודעה פותחת אותה במלואה במקום */
+.rev{background:var(--paper);color:var(--bg);padding:var(--s5) var(--s3)}
+.rev h2{text-align:center;margin-bottom:var(--s4)}.rev h2 span{color:var(--acc)}
+.rg{max-width:440px;margin:auto}.rev h3{font-size:clamp(24px,6.6vw,34px);font-weight:900;line-height:1.2}.rev em{font-style:normal;color:var(--acc)}
+.who{font-size:17px;line-height:1.4;color:var(--pmut);margin:var(--s1) 0 12px}.who b{color:var(--bg);font-weight:900;font-size:19px}
+.rev video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;background:#0b0a10;box-shadow:0 18px 40px #14121c40}
+.ms article{margin-top:var(--s4)}
+.open{display:block;width:100%;padding:0;border:0;background:none;color:var(--acc);font:700 18px/1.3 Heebo,Arial,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.open img{display:block;width:100%;height:auto}.open [hidden]{display:none}
+.open span{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-top:10px;border-radius:26px;box-shadow:inset 0 0 0 2px var(--acc)}.open u{text-decoration:none}
+.open svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:rotate .25s}.open[aria-expanded=true] svg{rotate:180deg}
+.rev .open:focus-visible,.rev video:focus-visible{outline:3px solid var(--bg);outline-offset:4px;border-radius:20px}
+@media (min-width:900px){.rev{padding:var(--s6) var(--s4)}.rg{max-width:920px;display:grid;grid-template-columns:400px 1fr;gap:var(--s5);align-items:start}.ms article:first-child{margin-top:0}}
 /* הסיום: אסף, כמה מילים שלו, ושתי שאלות שכותבות את ההודעה */
 .bye{position:relative;overflow:hidden;overflow:clip;background:radial-gradient(120% 60% at 50% 0,#5a2c66,#0000 75%),linear-gradient(#2a1735,#17131f 78%);padding:var(--s4) var(--s3) var(--s5)}
 .bye .pic{position:relative;width:min(100%,400px);margin:0 auto -34px}
@@ -259,7 +274,7 @@ h2 span{display:block;color:var(--acc-t)}
 .bye .say{position:relative;z-index:1;max-width:560px;margin:auto}
 .bye h2{font-size:clamp(36px,10.4vw,64px)}
 .bye .word{margin-top:var(--s2);font-size:clamp(18px,4.9vw,21px);line-height:1.6;color:#e9e4f0}
-.todo{border:2px dashed #e58ad9;border-radius:14px;padding:var(--s2);color:#ffd9f6}
+.bye .word p+p{margin-top:var(--s2)}.bye .word b{color:#fff}.bye .word .first{font-size:clamp(22px,6vw,28px);font-weight:900;line-height:1.3;color:#ffd9f6}
 .ask{border:0;padding:0;margin-top:var(--s4);min-width:0}
 .ask legend{padding:0;font-size:21px;font-weight:900;line-height:1.3;margin-bottom:12px}
 .ask div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -281,17 +296,11 @@ h2 span{display:block;color:var(--acc-t)}
 .pre .float{visibility:hidden}
 @media (min-width:900px){
 .bye{padding:var(--s5) max(var(--s4),calc((100vw - 1120px)/2)) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);background:radial-gradient(60% 80% at 24% 45%,#5a2c66,#0000 80%),linear-gradient(#2a1735,#17131f)}
-.bye .pic{order:2;width:100%;margin:0;align-self:end}
+.bye .pic{order:2;width:100%;margin:0;align-self:end;position:sticky;bottom:0}
 .bye .say{margin:0;padding-bottom:var(--s5);width:100%}
 .bye .btn{display:grid;width:100%}
 .foot{padding-bottom:var(--s3)}
 }
-/* הנקודה הסגולה: מופיעה רק בזמן נגיעה או לחיצה, ונעלמת. גודל: --z */
-.dot{--z:52px;position:fixed;z-index:250;left:0;top:0;width:var(--z);height:var(--z);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,#d65bc8d9,#b53fa899 34%,#a8329a40 64%,#a8329a00);opacity:0;scale:.4;transition:opacity .45s,scale .45s cubic-bezier(.16,.9,.25,1);will-change:translate,scale}
-.dot.t{--z:112px}
-.dot.on{opacity:1;scale:1;transition-duration:.12s,.3s}
-.dot.bye2{scale:1.5}
-@media (prefers-reduced-motion:reduce){.dot{display:none}}
 </style>
 </head>
 <body>
@@ -318,33 +327,33 @@ h2 span{display:block;color:var(--acc-t)}
   <h1>סרטונים שמביאים <span>צפיות ולקוחות</span></h1>
   <p class="sub"><b>בימוי מלא,</b> מהרעיון והתסריט ועד העריכה. גם אם אף פעם לא עמדתם מול מצלמה.</p>
   <a class="btn" id="cta" href="https://wa.me/972524713434">שלחו לאסף הודעה</a>
-  <p class="sr">מאמן אגרוף: 52,000 צפיות בסרטון אחד, שהביא לו פניות ולקוחות. מועדון פינג פונג: 38,000 צפיות בעמוד, שהביא למועדון פניות ולקוחות. סרטון של אסף עצמו: 330,000 צפיות.</p>
+  <p class="sr">בימוי מלא לסרטון של מאמן אגרוף: 52,000 צפיות בסרטון אחד, שהביא לו פניות ולקוחות. בימוי מלא וניהול העמוד של מועדון פינג פונג: 38,000 צפיות בעמוד, שהביא למועדון פניות ולקוחות. סרטון של אסף עצמו: 330,000 צפיות.</p>
  </div>
 </section>
 <section class="proof" id="proof">
  <div class="top"><div class="head">
- <h2>אסף מביא <br class="wide">לעסקים לקוחות, <span>בעזרת בימוי מלא</span></h2>
- <ol class="path" id="path"><li>רעיון</li><li>תסריט</li><li>הדרכה וצילום</li><li>עריכה</li><li>סרטון שנבנה להביא צפיות ולקוחות</li></ol>
+ <h2>אסף מביא לעסקים <br>פניות וחשיפה, <span>בעזרת בימוי מלא</span></h2>
+ <ol class="path" id="path"><li>רעיון</li><li>תסריט</li><li>הדרכה וצילום</li><li>עריכה</li><li>סרטון שנבנה להביא חשיפה ופניות</li></ol>
  <p class="hint">לחצו על סרטון, והוא ייפתח מלא עם קול.</p>
  </div>
  <div class="fan" id="fan">
-  <a class="card" data-k="box" data-p="0" href="v/w-box.mp4" aria-label="לצפות בסרטון: מאמן אגרוף"><video muted loop playsinline preload="none" data-poster="img/r-box.webp" src="v/r-box.mp4" aria-hidden="true"></video><span class="play">0:45</span><div class="cap"><b>52,000</b><span>צפיות בסרטון אחד,<br>שהביא למאמן פניות ולקוחות</span></div></a>
-  <a class="card" data-k="pong" data-p="1" href="v/w-pong.mp4" aria-label="לצפות בסרטון: מועדון פינג פונג"><video muted loop playsinline preload="none" data-poster="img/r-pong.webp" src="v/r-pong.mp4" aria-hidden="true"></video><span class="play">1:11</span><div class="cap"><b>38,000</b><span>צפיות בעמוד,<br>שהביא למועדון פניות ולקוחות</span></div></a>
+  <a class="card" data-k="box" data-p="0" href="v/w-box.mp4" aria-label="לצפות בסרטון: מאמן אגרוף"><video muted loop playsinline preload="none" data-poster="img/r-box.webp" src="v/r-box.mp4" aria-hidden="true"></video><span class="play">0:45</span><div class="cap"><i>בימוי מלא לסרטון של מאמן אגרוף</i><b>52,000</b><span>צפיות בסרטון אחד,<br>שהביא לו פניות ולקוחות</span></div></a>
+  <a class="card" data-k="pong" data-p="1" href="v/w-pong.mp4" aria-label="לצפות בסרטון: מועדון פינג פונג"><video muted loop playsinline preload="none" data-poster="img/r-pong.webp" src="v/r-pong.mp4" aria-hidden="true"></video><span class="play">1:11</span><div class="cap"><i>בימוי מלא וניהול העמוד של מועדון פינג פונג</i><b>38,000</b><span>צפיות בעמוד,<br>שהביא למועדון פניות ולקוחות</span></div></a>
   <a class="card" data-k="trip" data-p="2" href="v/w-trip.mp4" aria-label="לצפות בסרטון: הטיול של אסף"><video muted loop playsinline preload="none" data-poster="img/r-trip.webp" src="v/r-trip.mp4" data-wide="r-tripw" aria-hidden="true"></video><span class="play">0:39</span><div class="cap"><b>330,000</b><span>צפיות בסרטון <br>של אסף עצמו</span></div></a>
  </div>
  </div>
  <div class="res" id="res" aria-hidden="true">
-  <p class="on"><b>52,000</b> צפיות בסרטון אחד<span>שהביא למאמן אגרוף <em>פניות ולקוחות</em></span></p>
-  <p><b>38,000</b> צפיות בעמוד<span>שהביא למועדון פינג פונג <em>פניות ולקוחות</em></span></p>
-  <p><b>330,000</b> צפיות בסרטון אחד<span>סרטון של אסף עצמו</span></p>
+  <p class="on"><i><em>בימוי מלא</em> לסרטון של מאמן אגרוף</i><b>52,000</b> צפיות<span>בסרטון אחד, שהביא לו <em>פניות ולקוחות</em></span></p>
+  <p><i><em>בימוי מלא וניהול העמוד</em> של מועדון פינג פונג</i><b>38,000</b> צפיות<span>בעמוד, שהביא למועדון <em>פניות ולקוחות</em></span></p>
+  <p><i>סרטון של <em>אסף עצמו</em></i><b>330,000</b> צפיות<span>בסרטון אחד</span></p>
  </div>
  <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
- <h3 class="more"><span class="phone">עוד עסקים שאסף צילם</span><span class="wide">עוד סרטונים של אסף</span></h3>
+ <h3 class="more"><span class="phone">עוד עסקים שאסף ביים, צילם וערך</span><span class="wide">עוד סרטונים של אסף</span></h3>
  <div class="row" id="row">
-  <a class="mini" data-k="shoshi" href="v/w-shoshi.mp4" aria-label="לצפות בסרטון: שושי, נדל״ן"><div><video muted loop playsinline preload="none" data-poster="img/r-shoshi.webp" src="v/r-shoshi.mp4" aria-hidden="true"></video><span class="play">1:05</span></div><b>שושי, נדל״ן</b></a>
-  <a class="mini" data-k="matan" href="v/w-matan.mp4" aria-label="לצפות בסרטון: מתן דיטיילינג"><div><video muted loop playsinline preload="none" data-poster="img/r-matan.webp" src="v/r-matan.mp4" aria-hidden="true"></video><span class="play">0:23</span></div><b>מתן דיטיילינג</b></a>
-  <a class="mini" data-k="shop" href="v/w-shop.mp4" aria-label="לצפות בסרטון: חנות יד שנייה"><div><video muted loop playsinline preload="none" data-poster="img/r-shop.webp" src="v/r-shop.mp4" aria-hidden="true"></video><span class="play">0:21</span></div><b>חנות יד שנייה</b></a>
-  <a class="mini" data-k="idf" href="v/w-idf.mp4" aria-label="לצפות בסרטון: המסע של אסף לדובר צה״ל"><div><video muted loop playsinline preload="none" data-poster="img/r-idf.webp" src="v/r-idf.mp4" aria-hidden="true"></video><span class="play">0:44</span></div><b>המסע של אסף לדובר צה״ל</b></a>
+  <a class="mini" data-k="shoshi" href="v/w-shoshi.mp4" aria-label="לצפות בסרטון: שושי, נדל״ן"><div><video muted loop playsinline preload="none" data-poster="img/r-shoshi.webp" src="v/r-shoshi.mp4" aria-hidden="true"></video><span class="play">1:05</span></div><b>שושי, נדל״ן<small>תסריט, בימוי, צילום ועריכה</small></b></a>
+  <a class="mini" data-k="matan" href="v/w-matan.mp4" aria-label="לצפות בסרטון: מתן דיטיילינג"><div><video muted loop playsinline preload="none" data-poster="img/r-matan.webp" src="v/r-matan.mp4" aria-hidden="true"></video><span class="play">0:23</span></div><b>מתן דיטיילינג<small>הדרכה, בימוי, צילום ועריכה</small></b></a>
+  <a class="mini" data-k="shop" href="v/w-shop.mp4" aria-label="לצפות בסרטון: חנות יד שנייה"><div><video muted loop playsinline preload="none" data-poster="img/r-shop.webp" src="v/r-shop.mp4" aria-hidden="true"></video><span class="play">0:21</span></div><b>חנות יד שנייה<small>צילום ועריכה</small></b></a>
+  <a class="mini" data-k="idf" href="v/w-idf.mp4" aria-label="לצפות בסרטון: המסע של אסף לדובר צה״ל"><div><video muted loop playsinline preload="none" data-poster="img/r-idf.webp" src="v/r-idf.mp4" aria-hidden="true"></video><span class="play">0:44</span></div><b>המסע של אסף לדובר צה״ל<small>סרטון של אסף עצמו</small></b></a>
  </div>
  <a class="btn wa" href="https://wa.me/972524713434">שלחו לאסף הודעה</a>
 </section>
@@ -366,7 +375,7 @@ h2 span{display:block;color:var(--acc-t)}
   <article class="s"><h3><span>הסרטון נראה כמו כולם</span></h3><p class="y">אף אחד לא עוצר, ואף אחד לא נשאר עד הסוף.</p>
    <div class="in"><div class="tx"><b class="nd">עריכה</b><ol><li>פתיחה שעוצרת את הגלילה</li><li>קצב שמחזיק עד הסוף</li><li>סרטון מוכן להעלאה</li></ol></div>
    <div class="v"><video muted loop playsinline preload="none" data-poster="img/f4.webp" src="v/f4.mp4" aria-hidden="true"></video></div></div></article>
-  <article class="s end"><div class="tx"><h3>סרטון שמביא <em>צפיות ולקוחות</em></h3><p><b>52,000</b>צפיות בסרטון אחד,<br>שהביא למאמן פניות ולקוחות</p></div>
+  <article class="s end"><div class="tx"><h3>סרטון שמביא <em>צפיות ולקוחות</em></h3><p><b>52,000</b>צפיות בסרטון אחד בבימוי מלא,<br>שהביא למאמן אגרוף פניות ולקוחות</p></div>
    <a class="v" data-k="box" href="v/w-box.mp4" aria-label="לצפות בסרטון: מאמן אגרוף"><video muted loop playsinline preload="none" data-poster="img/r-box.webp" src="v/r-box.mp4" aria-hidden="true"></video><span class="play">0:45</span></a></article>
  </div>
  <div class="go" id="go"><button class="back" type="button" aria-label="לשלב הקודם" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -374,12 +383,27 @@ h2 span{display:block;color:var(--acc-t)}
   <a class="btn wa" href="https://wa.me/972524713434" hidden>שלחו לי הודעה</a></div>
  </div>
 </section>
+<section class="rev" id="rev">
+ <h2>ככה זה <span>לעבוד עם אסף</span></h2>
+ <div class="rg">
+ <article class="mt"><h3>״באמת <em>חוויית שירות מטורפת</em>״</h3><p class="who"><b>מתן</b>, דיטיילינג לרכבים</p>
+  <video controls playsinline preload="none" poster="img/rev-matan.webp" src="v/rev-matan.mp4" aria-label="מתן ממליץ על אסף, 19 שניות, עם כתוביות"></video></article>
+ <div class="ms">
+  <article><p class="who"><b>נועם חוטה</b>, מאמן אגרוף</p>
+   <button type="button" class="open" aria-expanded="false"><img class="sh" src="img/rev-noam.webp" alt="אסף יצר לי סרטון איכותי עם איכות ועריכה טובה שמושך את העין" width="678" height="211" loading="lazy"><img class="fu" src="img/rev-noam-full.webp" alt="אסף זמין ועם ראש פתוח לפי הדמיון שלך פלוס הכוונה לכיוון משיכת העין של הקהל כמאמן איגרוף שהיה לו תמונה של איך הוא רוצה שזה יראה פלוס ההכוונה של אסף לדיוק ומשיכת הלקוח אסף יצר לי סרטון איכותי עם איכות ועריכה טובה שמושך את העין חוץ מהמקצועיות שלו היה אנרגיות טובות והכל נעשה מאהבה של העבודה שלו" width="678" height="685" loading="lazy" hidden><span><u>לקרוא את ההמלצה המלאה</u><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span></button></article>
+  <article><p class="who"><b>אופיר גלזר</b></p>
+   <button type="button" class="open" aria-expanded="false"><img class="sh" src="img/rev-ofir.webp" alt="לא ידעתי לעמוד מול מצלמה אסף הסביר לי מאפס עד מאה באמת איך מדברים מה עושים שפת גוף" width="680" height="268" loading="lazy"><img class="fu" src="img/rev-ofir-full.webp" alt="חבר'ה חייב להמליץ על אסף שהוא קודם כול בן אדם טוב, ומרגישים את זה בכל שיחה איתו ושנייה. היחס שלו אישי באמת הוא נותן לך את הערות המקצועיות כשצריך אני לדוגמא לא ידעתי לעמוד מול מצלמה אסף הסביר לי מאפס עד מאה באמת איך מדברים מה עושים שפת גוף הכל. כל זה הוא עשה באמת בחיוך אמיתי מה שבאמת עזר לי. בקיצור מקצוען שעושה הכול מאהבה למקצוע. אין הרבה אנשים שנותנים יחס כזה, ולכן היה לי חשוב לכתוב את זה. אופיר גלזר" width="680" height="1264" loading="lazy" hidden><span><u>לקרוא את ההמלצה המלאה</u><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span></button></article>
+ </div></div>
+</section>
 <section class="bye" id="bye">
  <div class="pic"><svg viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C250 60 380 330 500 330S780 40 1000 150M0 300C220 380 380 300 500 330S800 420 1000 260M0 210C200 200 400 400 500 330S820 190 1000 60"/></svg><img src="img/asaf-l.webp" alt="אסף נזרי" width="1000" height="969" loading="lazy"></div>
  <div class="say">
   <h2>היי, אני אסף</h2>
-  <!-- TODO: להחליף במילים של אסף, ולמחוק את המחלקה todo -->
-  <p class="word todo">כאן ייכנסו 2–3 משפטים של אסף, מהלב.</p>
+  <!-- המשפט הראשון של אסף. ההמשך: נוסח שאופיר אישר ב-23.12, אסף מאשר לפני פרסום -->
+  <div class="word"><p class="first">אני מאמין שכל פרויקט הוא הזדמנות ליצור משהו חדש שעוד לא ראו.</p>
+  <p>כל עסק מתחיל בבן אדם, ואותו אני רוצה להכיר קודם. עולים לשיחה, <b>אני מבין מי אתם ולמי אתם רוצים להגיע,</b> ובודקים ביחד אם זה מתאים. רק אז מגיע הרעיון לסרטון.</p>
+  <p>מול המצלמה אני איתכם, <b>עם חיוך ובלי לחץ.</b> לא יצא בפעם הראשונה? צוחקים ומנסים שוב.</p>
+  <p>הסרטון שלכם <b>חשוב לי כאילו הוא שלי.</b> אני רוצה שתראו אותו בסוף, ותתגאו במה שבניתם.</p></div>
   <div id="ask">
    <fieldset class="ask"><legend>כמה סרטונים אתם צריכים?</legend><div class="w3"><label><input type="radio" name="n" value="אשמח לסרטון אחד לעסק שלי.">סרטון אחד</label><label><input type="radio" name="n" value="אשמח לכמה סרטונים לעסק שלי.">כמה סרטונים</label><label><input type="radio" name="n" value="אשמח להתייעץ כמה סרטונים צריך לעסק שלי.">עוד לא יודעים</label></div></fieldset>
    <fieldset class="ask"><legend>מה הכי קשה לכם?</legend><div><label><input type="radio" name="h" value="הכי קשה לי לדעת מה להגיד.">לדעת מה להגיד</label><label><input type="radio" name="h" value="הכי קשה לי לדבר מול המצלמה.">לדבר מול המצלמה</label><label><input type="radio" name="h" value="הכי קשה לי לצלם מקצועי.">לצלם מקצועי</label><label><input type="radio" name="h" value="הכי קשה לי לבלוט מול אחרים.">לבלוט מול אחרים</label></div></fieldset>
@@ -529,12 +553,12 @@ window.lazyPosters=function(){var MORE=900,io=new IntersectionObserver(function(
 if(document.readyState==='complete')lazyPosters();else addEventListener('load',lazyPosters);
 /* הנגן. כדי להוסיף עבודה: שורה כאן, וכרטיס עם אותו data-k בדף */
 (function(){
- var B='בימוי, צילום ועריכה',LIST=[
+ var B='בימוי מלא, צילום ועריכה',LIST=[
  {k:'box',n:'מאמן אגרוף',r:'52,000 צפיות, פניות ולקוחות',d:B,m:'מאמן האגרוף'},
- {k:'pong',n:'מועדון פינג פונג',r:'38,000 צפיות בעמוד, פניות ולקוחות',d:'הכול מאפס, כולל ניהול העמוד',m:'מועדון הפינג פונג'},
+ {k:'pong',n:'מועדון פינג פונג',r:'38,000 צפיות בעמוד, פניות ולקוחות',d:'בימוי מלא וניהול העמוד מאפס',m:'מועדון הפינג פונג'},
  {k:'trip',n:'הטיול של אסף',r:'330,000 צפיות',d:'סרטון של אסף עצמו'},
- {k:'shoshi',n:'שושי, נדל״ן',d:B,m:'שושי'},
- {k:'matan',n:'מתן דיטיילינג',d:B,m:'מתן דיטיילינג'},
+ {k:'shoshi',n:'שושי, נדל״ן',d:'תסריט, בימוי, צילום ועריכה',m:'שושי'},
+ {k:'matan',n:'מתן דיטיילינג',d:'הדרכה, בימוי, צילום ועריכה',m:'מתן דיטיילינג'},
  {k:'shop',n:'חנות יד שנייה',d:'צילום ועריכה',m:'חנות יד שנייה'},
  {k:'idf',n:'המסע לדובר צה״ל, יום 37',r:'45,500 צפיות',d:'סרטון של אסף עצמו'}],
  pl=document.getElementById('pl'),q=function(s){return pl.querySelector(s)},v=q('video'),rg=q('input'),big=q('.big'),scr=q('.scr'),main=document.querySelector('main'),
@@ -582,6 +606,10 @@ if(document.readyState==='complete')lazyPosters();else addEventListener('load',l
  show(0);S[0].classList.remove('on');
  new IntersectionObserver(function(a){seen=a[a.length-1].isIntersecting;if(seen&&!S[cur].classList.contains('on')){S[cur].classList.add('on');G.classList.add('hint')}film()},{threshold:.35}).observe(tr);
 })();
+/* המלצות: לחיצה פותחת את ההודעה המלאה באותו מקום, ולחיצה נוספת סוגרת */
+[].forEach.call(document.querySelectorAll('.open'),function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';
+ b.setAttribute('aria-expanded',o);b.querySelector('.sh').hidden=o;b.querySelector('.fu').hidden=!o;b.querySelector('u').textContent=o?'לסגור':'לקרוא את ההמלצה המלאה';
+ if(!o)b.closest('article').scrollIntoView({block:'nearest'})})});
 /* הסיום: הבחירות כותבות את ההודעה. בלי בחירה יוצאת הודעה כללית */
 (function(){
  var f=document.getElementById('ask'),m=document.getElementById('msg'),a=document.getElementById('send');
@@ -590,38 +618,11 @@ if(document.readyState==='complete')lazyPosters();else addEventListener('load',l
   m.textContent=t;a.href=waLink(t)}
  f.addEventListener('change',write);write();
  // הכפתור הצף נעלם רק כשהוא עומד על כפתור אחר, על הבחירות או על ההודעה
- var b=document.getElementById('float'),L=[].slice.call(document.querySelectorAll('main .btn,.go button,.ask label,#msg')),q=false;
+ var b=document.getElementById('float'),L=[].slice.call(document.querySelectorAll('main .btn,.go button,.ask label,#msg,.rev video,.open span')),q=false;
  function look(){q=false;var r={l:b.offsetLeft-6,r:b.offsetLeft+b.offsetWidth+6,t:b.offsetTop-6,b:b.offsetTop+b.offsetHeight+6};
   b.classList.toggle('off',L.some(function(e){var c=e.getBoundingClientRect();return c.width&&c.left<r.r&&c.right>r.l&&c.top<r.b&&c.bottom>r.t}))}
  function on(){if(!q){q=true;requestAnimationFrame(look)}}
  addEventListener('scroll',on,{passive:true});addEventListener('resize',on);addEventListener('load',on);look();
-})();
-/* הנקודה הסגולה: מופיעה רק כשנוגעים או לוחצים, מלווה את התנועה ונעלמת. רק מאזינה, ולא חוסמת לחיצה או גלילה */
-(function(){
- if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- var SOFT=70, // כמה הנקודה "נגררת" אחרי האצבע, באלפיות שנייה. 0 = צמודה
- STILL=900, // אצבע שלא זזה: אחרי כמה אלפיות שנייה הנקודה נעלמת
- MIN=140, // כמה זמן לפחות רואים אותה בלחיצה קצרה
- d=document.createElement('div'),c=d.classList,x=0,y=0,tx=0,ty=0,raf=0,last=0,timer=0,born=0,down=false,o={passive:true,capture:true};
- d.className='dot';d.setAttribute('aria-hidden','true');document.body.appendChild(d);
- function put(){d.style.translate=x.toFixed(1)+'px '+y.toFixed(1)+'px'}
- function step(t){var k=SOFT?1-Math.exp(-Math.min(50,t-last)/SOFT):1;last=t;x+=(tx-x)*k;y+=(ty-y)*k;
-  if(Math.abs(tx-x)+Math.abs(ty-y)<.3){x=tx;y=ty;raf=0}else raf=requestAnimationFrame(step);put()}
- function to(a,b,jump){tx=a;ty=b;if(jump){x=a;y=b;put()}else if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
- function hide(){clearTimeout(timer);c.remove('on');c.add('bye2')}
- function begin(a,b,touch){c.toggle('t',touch);c.remove('bye2');c.add('on');born=Date.now();to(a,b,true);wait(STILL)}
- function move(a,b){if(!c.contains('on')){begin(a,b,c.contains('t'));return}to(a,b);wait(STILL)}
- function wait(ms){clearTimeout(timer);timer=setTimeout(hide,ms)}
- function end(){wait(Math.max(0,MIN-(Date.now()-born)))}
- // אצבע: אירועי touch ולא pointer, כי pointer נקטע ברגע שהדף מתחיל לזוז
- addEventListener('touchstart',function(e){var f=e.touches[0];begin(f.clientX,f.clientY,true)},o);
- addEventListener('touchmove',function(e){var f=e.touches[0];move(f.clientX,f.clientY)},o);
- ['touchend','touchcancel'].forEach(function(n){addEventListener(n,function(e){if(!e.touches.length)end()},o)});
- // עכבר: רק כשהכפתור לחוץ
- addEventListener('pointerdown',function(e){if(e.pointerType!=='touch'){down=true;begin(e.clientX,e.clientY,false)}},o);
- addEventListener('pointermove',function(e){if(down&&e.pointerType!=='touch')move(e.clientX,e.clientY)},o);
- ['pointerup','pointercancel'].forEach(function(n){addEventListener(n,function(e){if(down&&e.pointerType!=='touch'){down=false;end()}},o)});
- addEventListener('blur',function(){down=false;hide()});
 })();
 </script>
 </body>
