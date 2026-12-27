@@ -292,6 +292,7 @@ h2 span{display:block;color:var(--acc-t)}
 .msg p{border-radius:18px 18px 18px 4px;background:var(--paper);color:var(--bg);padding:14px var(--s2);font-size:18px;line-height:1.5;min-height:82px}
 .bye .btn{margin-top:var(--s2)}
 .foot{background:#17131f;border-top:1px solid #ffffff1f;padding:var(--s3) var(--s3) calc(96px + env(safe-area-inset-bottom));text-align:center;font-size:16px;color:var(--mut)}
+.legal-msg{margin-top:var(--s2);font-size:16px;color:var(--mut);text-align:center}.legal-msg a{color:#fff}
 .foot a{color:#fff;display:inline-block;padding:10px 6px}
 /* כפתור וואטסאפ צף: תמיד בפינה, ונעלם רק כשהוא מכסה כפתור אחר */
 .float{position:fixed;z-index:15;left:var(--s2);bottom:calc(var(--s2) + env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;height:56px;padding:0 20px 0 18px;border-radius:28px;background:var(--acc);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 0 0 2px #ffffff40,0 10px 28px #0009;transition:opacity .25s,transform .25s,visibility .25s}
@@ -338,11 +339,11 @@ h2 span{display:block;color:var(--acc-t)}
  <div class="top"><div class="head">
  <h2>אסף מביא לעסקים <br>פניות וחשיפה, <span>בעזרת בימוי מלא</span></h2>
  <ol class="path" id="path"><li>רעיון</li><li>תסריט</li><li>הדרכה וצילום</li><li>עריכה</li><li>סרטון שנבנה להביא חשיפה ופניות</li></ol>
- <p class="hint">לחצו על סרטון, והוא ייפתח מלא עם קול.</p>
+ <p class="hint">לחצו על סרטון, והוא ייפתח במסך מלא.</p>
  </div>
  <div class="fan" id="fan">
   <a class="card" data-k="box" data-p="0" href="v/w-box.mp4" aria-label="לצפות בסרטון: מאמן אגרוף"><video muted loop playsinline preload="none" data-poster="img/r-box.webp" src="v/r-box.mp4" aria-hidden="true"></video><span class="play">0:45</span><div class="cap"><i>בימוי מלא לסרטון של מאמן אגרוף</i><b>52,000</b><span>צפיות בסרטון אחד,<br>שהביא לו פניות ולקוחות</span></div></a>
-  <a class="card" data-k="pong" data-p="1" href="v/w-pong.mp4" aria-label="לצפות בסרטון: מועדון פינג פונג"><video muted loop playsinline preload="none" data-poster="img/r-pong.webp" src="v/r-pong.mp4" aria-hidden="true"></video><span class="play">1:11</span><div class="cap"><i>בימוי מלא וניהול העמוד של מועדון פינג פונג</i><b>38,000</b><span>צפיות בעמוד,<br>שהביא למועדון פניות ולקוחות</span></div></a>
+  <a class="card" data-k="pong" data-p="1" href="v/w-pong.mp4" aria-label="לצפות בסרטון: מועדון פינג פונג"><video muted loop playsinline preload="none" data-poster="img/r-pong.webp" src="v/r-pong.mp4" aria-hidden="true"></video><span class="play">0:12</span><div class="cap"><i>בימוי מלא וניהול העמוד של מועדון פינג פונג</i><b>38,000</b><span>צפיות בעמוד,<br>שהביא למועדון פניות ולקוחות</span></div></a>
   <a class="card" data-k="trip" data-p="2" href="v/w-trip.mp4" aria-label="לצפות בסרטון: הטיול של אסף"><video muted loop playsinline preload="none" data-poster="img/r-trip.webp" src="v/r-trip.mp4" data-wide="r-tripw" aria-hidden="true"></video><span class="play">0:39</span><div class="cap"><b>330,000</b><span>צפיות בסרטון <br>של אסף עצמו</span></div></a>
  </div>
  </div>
@@ -417,10 +418,11 @@ h2 span{display:block;color:var(--acc-t)}
   </div>
   <div class="msg"><small>ההודעה שלכם כבר כתובה:</small><p id="msg" aria-live="polite">היי אסף, הגעתי מהאתר ואשמח לשמוע על סרטון לעסק שלי.</p></div>
   <a class="btn" id="send" href="https://wa.me/972524713434" target="_blank" rel="noopener">שלחו לי בוואטסאפ</a>
+  <p class="legal-msg">ההודעה מגיעה ישירות לאסף. <a href="privacy.html">מדיניות פרטיות</a></p>
  </div>
 </section>
 </main>
-<footer class="foot">אסף נזרי, antmotion<br><a href="https://www.instagram.com/antmotion.il/" target="_blank" rel="noopener">העבודות שלי באינסטגרם</a><br>סקיצה שהכין Next Point. זה לא האתר הרשמי של העסק.</footer>
+<footer class="foot">אסף נזרי, antmotion<br><a href="https://www.instagram.com/antmotion.il/" target="_blank" rel="noopener">העבודות שלי באינסטגרם</a><br><nav aria-label="נגישות ופרטיות"><a href="accessibility.html">הצהרת נגישות</a> <a href="privacy.html">מדיניות פרטיות</a></nav>סקיצה שהכין Next Point. זה לא האתר הרשמי של העסק.</footer>
 <a class="float wa" id="float" href="https://wa.me/972524713434"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 19z"/></svg>וואטסאפ</a>
 <div class="pl" id="pl" role="dialog" aria-modal="true" aria-label="צפייה בסרטון" hidden>
  <div class="scr"><button class="x" type="button" aria-label="סגירה"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg></button><span class="n"></span>
